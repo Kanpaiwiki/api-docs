@@ -8,7 +8,7 @@ const reference = useSidebar({ spec, linkPrefix: '/referencia/' })
 
 export default defineConfig({
   lang: 'es-ES',
-  title: 'API Docs',
+  title: 'KanpaiWiki API Docs',
   description: 'Guías y referencia de la API pública de KanpaiWiki',
   cleanUrls: true,
   lastUpdated: true,
@@ -31,8 +31,9 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/favicon.svg',
-    siteTitle: 'API Docs',
+    // Torii de la web: K oscura en modo claro, K clara en modo oscuro
+    logo: { light: '/logo-light.svg', dark: '/logo-dark.svg', alt: 'KanpaiWiki' },
+    siteTitle: 'KanpaiWiki API Docs',
 
     nav: [
       { text: 'Guía', link: '/guia/', activeMatch: '^/guia/' },

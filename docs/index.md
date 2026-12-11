@@ -2,11 +2,12 @@
 layout: home
 
 hero:
-  name: API Docs
+  name: KanpaiWiki API Docs
   text: La API pública de KanpaiWiki
   tagline: Anime, manga, series y películas en JSON. Catálogo abierto, sin registro.
   image:
-    src: /favicon.svg
+    light: /logo-light.svg
+    dark: /logo-dark.svg
     alt: KanpaiWiki
   actions:
     - theme: brand

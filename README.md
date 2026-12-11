@@ -1,4 +1,4 @@
-# KanpaiWiki — API Docs
+# KanpaiWiki API Docs
 
 Documentación de la API pública de [KanpaiWiki](https://kanpaiwiki.com): guías, referencia de endpoints y changelog.
 
