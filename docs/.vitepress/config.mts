@@ -64,7 +64,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: REPO, ariaLabel: 'GitHub' },
+      { icon: 'github', link: 'https://github.com/Kanpaiwiki', ariaLabel: 'GitHub' },
       { icon: 'discord', link: 'https://discord.com/invite/9WjnB3fWXu', ariaLabel: 'Discord' },
       { icon: 'x', link: 'https://x.com/kanpaiwiki', ariaLabel: 'X' },
     ],
