@@ -30,6 +30,7 @@ Los errores usan los códigos de estado HTTP y un cuerpo con el mismo formato si
 | 403 | `private_profile` | El perfil o la lista del usuario no es visible para ti |
 | 403 | `forbidden` | Sin acceso a ese recurso |
 | 404 | `not_found` | No existe, no está publicado o no está visible para ti |
+| 404 | `not_in_list` | La obra no está en la lista del usuario (`/me/list/{mediaId}`) |
 | 405 | `method_not_allowed` | Método HTTP no admitido en esa ruta |
 | 422 | `validation_failed` | Algún parámetro no es válido. Trae `fields` |
 | 429 | `rate_limited` | Has superado el [límite](./limites). Trae la cabecera `Retry-After` |

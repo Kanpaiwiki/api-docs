@@ -49,6 +49,7 @@ export default defineConfig({
           items: [
             { text: 'Primeros pasos', link: '/guia/' },
             { text: 'Autenticación', link: '/guia/autenticacion' },
+            { text: 'Sincronizar listas', link: '/guia/sincronizar' },
             { text: 'Límites', link: '/guia/limites' },
             { text: 'Paginación', link: '/guia/paginacion' },
             { text: 'Errores', link: '/guia/errores' },

@@ -38,6 +38,10 @@
     {
       "name": "Usuarios",
       "description": "Perfiles y listas públicas."
+    },
+    {
+      "name": "Mi cuenta",
+      "description": "Datos del usuario del token: perfil, lista y favoritos. Necesitan token OAuth2 de usuario con el permiso indicado."
     }
   ],
   "paths": {
@@ -1472,6 +1476,676 @@
         },
         "security": []
       }
+    },
+    "/me": {
+      "get": {
+        "operationId": "me-show",
+        "description": "Mismo formato que el perfil público. Nunca incluye el email.\nPermiso: `profile:read`.",
+        "summary": "Usuario del token",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/UserResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
+    },
+    "/me/list": {
+      "get": {
+        "operationId": "me-list-index",
+        "description": "Todas las entradas, también las privadas, con notas. Sin `type` salen\ntodos los tipos. Orden: última modificación primero.\n\n**Sincronizar**: con `updated_since` salen solo las modificadas después\nde esa fecha, de la más antigua a la más reciente, y el cursor no se\nsalta ni repite entradas aunque cambien mientras paginas. Guarda el\n`updated_at` de la última entrada para la siguiente vez. Las entradas\nborradas no aparecen: haz una sincronización completa de vez en cuando.\n\nPermiso: `lists:read`.",
+        "summary": "Mi lista",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "ANIME",
+                "MANGA",
+                "SERIE",
+                "MOVIE",
+                null
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "updated_since",
+            "in": "query",
+            "description": "Fecha y hora ISO 8601 (p. ej. `2026-12-01T00:00:00Z`).",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OwnListEntryResource"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
+    },
+    "/me/list/{mediaId}": {
+      "get": {
+        "operationId": "me-list-show",
+        "description": "404 `not_in_list` si la obra no está en la lista. Permiso: `lists:read`.",
+        "summary": "Una entrada de mi lista",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "mediaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OwnListEntryResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      },
+      "put": {
+        "operationId": "me-list-replace",
+        "description": "Guarda la entrada tal cual: los campos que no se envían vuelven a su\nvalor por defecto (sin puntuar, progreso 0, sin fechas…). `status` es\nobligatorio. Para cambiar solo algún campo, usa PATCH.\nPermiso: `lists:write`.",
+        "summary": "Añadir o reemplazar una entrada",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "mediaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "WATCHING",
+                      "COMPLETED",
+                      "PLANNING",
+                      "DROPPED",
+                      "PAUSED",
+                      "REPEATING"
+                    ]
+                  },
+                  "score": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "1–100, o null para quitar la puntuación.",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "progress": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "progress_volumes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "started_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date",
+                    "description": "`YYYY-MM-DD` o null."
+                  },
+                  "finished_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date",
+                    "description": "`YYYY-MM-DD` o null."
+                  },
+                  "repeat_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 2000
+                  },
+                  "private": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OwnListEntryResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "me-list-update",
+        "description": "Solo cambian los campos enviados. Si la obra no está en la lista, hace\nfalta `status` para añadirla (si no, 404 `not_in_list`).\n\nIgual que en la web: si solo envías `progress`, se pone la fecha de\ninicio al empezar y pasa a COMPLETED al llegar al total; si solo\nenvías `status: COMPLETED`, se completan la fecha de fin y el progreso.\nPermiso: `lists:write`.",
+        "summary": "Cambiar una entrada",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "mediaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "WATCHING",
+                      "COMPLETED",
+                      "PLANNING",
+                      "DROPPED",
+                      "PAUSED",
+                      "REPEATING"
+                    ]
+                  },
+                  "score": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "1–100, o null para quitar la puntuación.",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "progress": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "progress_volumes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "started_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date",
+                    "description": "`YYYY-MM-DD` o null."
+                  },
+                  "finished_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date",
+                    "description": "`YYYY-MM-DD` o null."
+                  },
+                  "repeat_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 2000
+                  },
+                  "private": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/OwnListEntryResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "me-list-destroy",
+        "description": "Responde 204 también si la obra ya no estaba. Permiso: `lists:write`.",
+        "summary": "Quitar de mi lista",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "mediaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
+    },
+    "/me/favorites": {
+      "get": {
+        "operationId": "me-favorites-index",
+        "description": "De un tipo (`type`, obligatorio), el último añadido primero.\nPermiso: `favorites:read`.",
+        "summary": "Mis favoritos",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/components/schemas/MediaResource"
+                          },
+                          {
+                            "$ref": "#/components/schemas/CharacterResource"
+                          },
+                          {
+                            "$ref": "#/components/schemas/PersonResource"
+                          },
+                          {
+                            "$ref": "#/components/schemas/CompanyResource"
+                          }
+                        ]
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
+    },
+    "/me/favorites/{type}/{id}": {
+      "put": {
+        "operationId": "me-favorites-store",
+        "description": "`type`: `media`, `character`, `person` o `company`. Responde 204 también\nsi ya estaba. Permiso: `favorites:write`.",
+        "summary": "Añadir a favoritos",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "me-favorites-destroy",
+        "description": "Responde 204 también si no estaba. Permiso: `favorites:write`.",
+        "summary": "Quitar de favoritos",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2254,6 +2928,76 @@
         ],
         "title": "MediaResource"
       },
+      "OwnListEntryResource": {
+        "type": "object",
+        "properties": {
+          "media": {
+            "$ref": "#/components/schemas/MediaResource"
+          },
+          "status": {
+            "type": "string",
+            "description": "WATCHING, COMPLETED, PLANNING, DROPPED, PAUSED o REPEATING."
+          },
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "1–100, o null sin puntuar."
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "progress_volumes": {
+            "type": "integer"
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repeat_count": {
+            "type": "integer"
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "private": {
+            "type": "boolean",
+            "description": "Solo la ve su dueño."
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "media",
+          "status",
+          "score",
+          "progress",
+          "progress_volumes",
+          "started_at",
+          "finished_at",
+          "repeat_count",
+          "notes",
+          "private",
+          "updated_at"
+        ],
+        "title": "OwnListEntryResource"
+      },
       "PersonResource": {
         "type": "object",
         "properties": {
@@ -2579,6 +3323,42 @@
                       "type": "string",
                       "examples": [
                         "Recurso no encontrado."
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      },
+      "AuthenticationException": {
+        "description": "Falta autenticación.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "unauthenticated"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Falta autenticación."
                       ]
                     }
                   },

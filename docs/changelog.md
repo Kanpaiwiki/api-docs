@@ -4,6 +4,13 @@ Cambios de la API pública, del más reciente al más antiguo.
 
 ## 2026-12
 
+**Datos del usuario (`/me`).**
+
+- `GET /me`: el usuario del token.
+- `/me/list`: leer la lista completa (privadas y notas incluidas), añadir, cambiar y quitar entradas, y sincronización incremental con `updated_since`.
+- `/me/favorites`: leer, añadir y quitar favoritos de obras, personajes, personas y compañías.
+- Nuevo código de error `not_in_list`.
+
 **Apps y OAuth2.**
 
 - Registro de apps en Ajustes → Desarrollador, con o sin servidor.

@@ -154,6 +154,4 @@ Pide solo los que necesites, separados por espacios en `scope`:
 | `favorites:read` | Sus favoritos |
 | `favorites:write` | Añadir y quitar favoritos |
 
-::: info Próximamente
-Los endpoints que usan estos permisos (`/me`, listas y favoritos del usuario) llegan en la próxima versión. Ya puedes registrar tu app y probar el flujo de autorización.
-:::
+Los endpoints que los usan están en la sección **Mi cuenta** de la [referencia](/referencia/). Para llevar la lista de un usuario al día desde tu app, mira [Sincronizar listas](./sincronizar).
