@@ -10,6 +10,7 @@
     "spec": "node scripts/export-spec.mjs"
   },
   "devDependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
     "vitepress": "^1.6.4",
     "vitepress-openapi": "^0.2.23",
     "vue": "^3.5.47"

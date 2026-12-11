@@ -2,6 +2,8 @@ import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { theme, useOpenapi } from 'vitepress-openapi/client'
 import spec from '../../public/openapi.json'
+import '@fontsource/baloo-2/latin-600.css'
+import '@fontsource/baloo-2/latin-700.css'
 import 'vitepress-openapi/dist/style.css'
 import './style.css'
 

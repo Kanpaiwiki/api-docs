@@ -49,3 +49,40 @@
     height: 280px;
   }
 }
+
+/* Portada: título y subtítulo en Baloo 2 (la de los títulos de la web). El
+   subtítulo, más pequeño y fino, para que el bloque no pese tanto */
+.VPHero .name,
+.VPHero .text {
+  font-family: 'Baloo 2', var(--vp-font-family-base);
+  letter-spacing: -0.01em;
+}
+
+.VPHero .name {
+  font-weight: 700;
+}
+
+.VPHero .text {
+  margin-top: 4px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+
+@media (min-width: 640px) {
+  .VPHero .text {
+    font-size: 28px;
+  }
+}
+
+@media (min-width: 960px) {
+  .VPHero .name {
+    font-size: 64px;
+    line-height: 1.1;
+  }
+
+  .VPHero .text {
+    font-size: 32px;
+  }
+}
