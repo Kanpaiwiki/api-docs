@@ -1,0 +1,19 @@
+# Producción: compila la web estática y la sirve con el servidor de VitePress
+# (`vitepress preview`: ficheros estáticos, URLs limpias y compresión).
+# El Caddy principal hace de proxy: docs.{dominio} → api-docs:4173
+FROM node:22-alpine
+
+WORKDIR /app
+
+# git + historial (.git entra en el contexto): fecha «Actualizado» de cada página
+RUN apk add --no-cache git
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run docs:build
+
+EXPOSE 4173
+
+CMD ["npm", "run", "docs:preview", "--", "--port", "4173"]

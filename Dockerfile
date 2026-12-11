@@ -1,0 +1,17 @@
+# Desarrollo: servidor de VitePress con recarga (docs.kanpaiwiki.localdev).
+# El código se monta como volumen desde docker-compose.yml.
+FROM node:22-alpine
+
+WORKDIR /app
+
+# git: fecha «Actualizado» de cada página
+RUN apk add --no-cache git
+
+COPY package.json package-lock.json ./
+RUN npm install
+
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "docs:dev", "--", "--host", "0.0.0.0", "--port", "5173"]

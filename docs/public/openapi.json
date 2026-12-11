@@ -1,0 +1,2600 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "KanpaiWiki — API pública",
+    "version": "v1",
+    "description": "API pública de KanpaiWiki. Sin token se puede leer el contenido público (límite por IP). Con `X-Client-Id` o un token de app los límites van por cliente, y con un token OAuth2 de usuario (authorization code + PKCE, `POST /oauth/token`) se accede a sus datos según los permisos concedidos."
+  },
+  "servers": [
+    {
+      "url": "https://api.kanpaiwiki.com/api/public/v1"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Estado",
+      "description": "Comprueba cómo se ha identificado la petición y con qué permisos."
+    },
+    {
+      "name": "Obras",
+      "description": "Anime, manga, series y películas: búsqueda, fichas y emparejado por id de AniList o MyAnimeList."
+    },
+    {
+      "name": "Personajes",
+      "description": "Búsqueda y fichas de personajes."
+    },
+    {
+      "name": "Personas",
+      "description": "Búsqueda y fichas de personas: actores de voz y staff."
+    },
+    {
+      "name": "Compañías",
+      "description": "Estudios, editoriales y licenciantes."
+    },
+    {
+      "name": "Calendario",
+      "description": "Próximas emisiones de episodios."
+    },
+    {
+      "name": "Usuarios",
+      "description": "Perfiles y listas públicas."
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "status",
+        "description": "Sirve para comprobar un token o un `X-Client-Id`: devuelve cómo se ha\nidentificado la petición (`anonymous`, `client` o `user`) y con qué\npermisos. Los límites de frecuencia van en las cabeceras `X-RateLimit-*`.",
+        "summary": "Estado de la API y de la autenticación",
+        "tags": [
+          "Estado"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "api": {
+                              "type": "string",
+                              "const": "KanpaiWiki"
+                            },
+                            "version": {
+                              "type": "string",
+                              "const": "v1"
+                            },
+                            "auth": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "user",
+                                    "client",
+                                    "anonymous"
+                                  ]
+                                },
+                                "client": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name"
+                                  ]
+                                },
+                                "user": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer"
+                                    },
+                                    "username": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "username"
+                                  ]
+                                },
+                                "scopes": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "client",
+                                "user",
+                                "scopes"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "api",
+                            "version",
+                            "auth"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "api": {
+                              "type": "string",
+                              "const": "KanpaiWiki"
+                            },
+                            "version": {
+                              "type": "string",
+                              "const": "v1"
+                            },
+                            "auth": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "user",
+                                    "client",
+                                    "anonymous"
+                                  ]
+                                },
+                                "client": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name"
+                                  ]
+                                },
+                                "user": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer"
+                                    },
+                                    "username": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "username"
+                                  ]
+                                },
+                                "scopes": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "client",
+                                "user",
+                                "scopes"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "api",
+                            "version",
+                            "auth"
+                          ]
+                        },
+                        "meta": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "data",
+                        "meta"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/media": {
+      "get": {
+        "operationId": "media-index",
+        "description": "Con `search` ordena por relevancia (y `sort` desempata); sin él, por\n`sort` (por defecto `popularity`). Filtros por los valores de los\ndiccionarios (`type=ANIME`, `genre=ACTION,DRAMA`…). El contenido adulto\nsolo aparece con un token de usuario que lo tenga activado.",
+        "summary": "Buscar o listar obras",
+        "tags": [
+          "Obras"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "ANIME",
+                "MANGA",
+                "SERIE",
+                "MOVIE",
+                null
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Z0-9_]+$"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Z_]+$"
+            }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "WINTER",
+                "SPRING",
+                "SUMMER",
+                "FALL",
+                null
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1900,
+              "maximum": 2100
+            }
+          },
+          {
+            "name": "genre",
+            "in": "query",
+            "description": "Géneros separados por comas; la obra debe tenerlos todos.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Z_]+(,[A-Z_]+)*$"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "description": "Código ISO de dos letras (`JP`, `KR`…).",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 2,
+              "maxLength": 2
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Z_]+$"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "popularity",
+                "score",
+                "favorites",
+                "trending",
+                "newest",
+                "title",
+                "id",
+                null
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MediaResource"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/media/lookup": {
+      "get": {
+        "operationId": "media-lookup",
+        "description": "Para emparejar la biblioteca de otra app: hasta 50 ids por petición.\nCon `mal_id` hay que indicar `type` (en MAL, anime y manga comparten\nnúmeros). `meta.not_found` lista los ids sin obra en KanpaiWiki.",
+        "summary": "Buscar obras por id de AniList o MyAnimeList",
+        "tags": [
+          "Obras"
+        ],
+        "parameters": [
+          {
+            "name": "anilist_id",
+            "in": "query",
+            "description": "Ids de AniList separados por comas (máx. 50).",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+(,\\d+){0,49}$"
+            }
+          },
+          {
+            "name": "mal_id",
+            "in": "query",
+            "description": "Ids de MyAnimeList separados por comas (máx. 50).",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d+(,\\d+){0,49}$"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "ANIME",
+                "MANGA",
+                null
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anilist_id": {
+                            "type": "integer"
+                          },
+                          "mal_id": {
+                            "type": "integer"
+                          },
+                          "media": {
+                            "$ref": "#/components/schemas/MediaResource"
+                          }
+                        },
+                        "required": [
+                          "media"
+                        ]
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "not_found": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        }
+                      },
+                      "required": [
+                        "not_found"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/media/{id}": {
+      "get": {
+        "operationId": "media-show",
+        "description": "`include` (separado por comas): `synonyms`, `studios`, `characters`,\n`staff`, `relations`, `external_links`. Personajes y staff, los 25\nprimeros.",
+        "summary": "Ficha de una obra",
+        "tags": [
+          "Obras"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Separado por comas: `synonyms`, `studios`, `characters`, `staff`, `relations`, `external_links`.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/MediaResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/characters": {
+      "get": {
+        "operationId": "characters-index",
+        "description": "Con `search`, por relevancia; sin él, por `sort` (`favorites` por defecto).",
+        "summary": "Buscar o listar personajes",
+        "tags": [
+          "Personajes"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "favorites",
+                "name",
+                "id",
+                null
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CharacterResource"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/characters/{id}": {
+      "get": {
+        "operationId": "characters-show",
+        "description": "`include=media`: obras en las que aparece (hasta 50), con su papel.",
+        "summary": "Ficha de un personaje",
+        "tags": [
+          "Personajes"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "`media`: obras en las que aparece.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CharacterResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/people": {
+      "get": {
+        "operationId": "people-index",
+        "description": "Con `search`, por relevancia; sin él, por `sort` (`favorites` por defecto).",
+        "summary": "Buscar o listar personas",
+        "tags": [
+          "Personas"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "favorites",
+                "name",
+                "id",
+                null
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PersonResource"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/people/{id}": {
+      "get": {
+        "operationId": "people-show",
+        "description": "`include` (separado por comas): `characters` (papeles de voz, con el\npersonaje y la obra) y `staff` (créditos de staff). Hasta 50 de cada.",
+        "summary": "Ficha de una persona",
+        "tags": [
+          "Personas"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Separado por comas: `characters`, `staff`.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PersonResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/companies": {
+      "get": {
+        "operationId": "companies-index",
+        "description": "Con `search`, por relevancia; sin él, por `sort` (`favorites` por\ndefecto). `type`: `STUDIO`, `PUBLISHER`, `LICENSOR`…",
+        "summary": "Buscar o listar compañías",
+        "tags": [
+          "Compañías"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Z_]+$"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "favorites",
+                "name",
+                "id",
+                null
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CompanyResource"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/companies/{id}": {
+      "get": {
+        "operationId": "companies-show",
+        "description": "`include=media`: hasta 50 obras como estudio (`STUDIO`), editorial\n(`PUBLISHER`) o licencia (`LICENSOR`), las más populares primero.",
+        "summary": "Ficha de una compañía",
+        "tags": [
+          "Compañías"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "`media`: obras como estudio, editorial o licencia.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CompanyResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/schedule": {
+      "get": {
+        "operationId": "schedule",
+        "description": "Episodios que se emiten entre `from` y `to` (fechas o instantes ISO\n8601; sin zona, UTC). Por defecto, desde ahora hasta 7 días después;\ncomo mucho 14 días por petición. Orden cronológico.",
+        "summary": "Calendario de emisión",
+        "tags": [
+          "Calendario"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AiringResource"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/users/{username}": {
+      "get": {
+        "operationId": "users-show",
+        "description": "404 si no existe, está suspendido o anonimizado, o hay un bloqueo\nentre él y el usuario del token; 403 `private_profile` si su perfil\nes privado.",
+        "summary": "Perfil público de un usuario",
+        "tags": [
+          "Usuarios"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/UserResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    },
+    "/users/{username}/list": {
+      "get": {
+        "operationId": "users-list",
+        "description": "Entradas de un tipo (`type`, obligatorio), sin las privadas ni las\nnotas. Orden: `updated` (última modificación, por defecto), `score` o\n`title`.",
+        "summary": "Lista pública de un usuario",
+        "tags": [
+          "Usuarios"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ANIME",
+                "MANGA",
+                "SERIE",
+                "MOVIE"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "WATCHING",
+                "COMPLETED",
+                "PLANNING",
+                "DROPPED",
+                "PAUSED",
+                "REPEATING",
+                null
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "updated",
+                "score",
+                "title",
+                null
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ListEntryResource"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "description": "Token OAuth2 de Passport (`POST /oauth/token`)",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "AiringResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "episode": {
+            "type": "integer"
+          },
+          "airing_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "has_aired": {
+            "type": "boolean"
+          },
+          "media": {
+            "$ref": "#/components/schemas/MediaResource"
+          }
+        },
+        "required": [
+          "id",
+          "episode",
+          "airing_at",
+          "timezone",
+          "has_aired",
+          "media"
+        ],
+        "title": "AiringResource"
+      },
+      "CharacterResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "full": {
+                "type": "string"
+              },
+              "first": {
+                "type": "string"
+              },
+              "last": {
+                "type": "string"
+              },
+              "native": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "full",
+              "first",
+              "last",
+              "native"
+            ]
+          },
+          "birth_date": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "month": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "day": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "year",
+              "month",
+              "day"
+            ]
+          },
+          "image": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "medium": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "medium"
+            ]
+          },
+          "favorites_count": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "media": {
+            "type": "array",
+            "description": "Con `include=media`: hasta 50 obras, con el papel del personaje.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "media": {
+                  "$ref": "#/components/schemas/MediaResource"
+                }
+              },
+              "required": [
+                "role",
+                "media"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "birth_date",
+          "image",
+          "favorites_count",
+          "url"
+        ],
+        "title": "CharacterResource"
+      },
+      "CompanyResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "romaji": {
+                "type": "string"
+              },
+              "english": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "native": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "romaji",
+              "english",
+              "native"
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "founded": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "month": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "day": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "year",
+              "month",
+              "day"
+            ]
+          },
+          "closed": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "month": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "day": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "year",
+              "month",
+              "day"
+            ]
+          },
+          "image": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "medium": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "medium"
+            ]
+          },
+          "favorites_count": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "media": {
+            "type": "array",
+            "description": "Con `include=media`: hasta 50 obras como estudio (`STUDIO`),\neditorial (`PUBLISHER`) o licencia (`LICENSOR`).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "media": {
+                  "$ref": "#/components/schemas/MediaResource"
+                }
+              },
+              "required": [
+                "role",
+                "media"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "founded",
+          "closed",
+          "image",
+          "favorites_count",
+          "url"
+        ],
+        "title": "CompanyResource"
+      },
+      "ListEntryResource": {
+        "type": "object",
+        "properties": {
+          "media": {
+            "$ref": "#/components/schemas/MediaResource"
+          },
+          "status": {
+            "type": "string"
+          },
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "progress_volumes": {
+            "type": "integer"
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repeat_count": {
+            "type": "integer"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "media",
+          "status",
+          "score",
+          "progress",
+          "progress_volumes",
+          "started_at",
+          "finished_at",
+          "repeat_count",
+          "updated_at"
+        ],
+        "title": "ListEntryResource"
+      },
+      "MediaResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "format": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "romaji": {
+                "type": "string"
+              },
+              "english": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "native": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "spanish": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "romaji",
+              "english",
+              "native",
+              "spanish"
+            ]
+          },
+          "synonyms": {
+            "type": "array",
+            "description": "Con `include=synonyms`.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "season": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "year"
+            ]
+          },
+          "start_date": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "month": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "day": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "year",
+              "month",
+              "day"
+            ]
+          },
+          "end_date": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "month": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "day": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "year",
+              "month",
+              "day"
+            ]
+          },
+          "episodes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "episode_duration": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "chapters": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "volumes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "demography": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "is_adult": {
+            "type": "boolean"
+          },
+          "cover": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "medium": {
+                "type": "string"
+              },
+              "large": {
+                "type": "string"
+              }
+            }
+          },
+          "banner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "score": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "scored_count": {
+                "type": "integer"
+              },
+              "members_count": {
+                "type": "integer"
+              },
+              "favorites_count": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "score",
+              "scored_count",
+              "members_count",
+              "favorites_count"
+            ]
+          },
+          "external_ids": {
+            "type": "object",
+            "properties": {
+              "anilist": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "mal": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "anilist",
+              "mal"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "studios": {
+            "type": "array",
+            "description": "Con `include=studios`.",
+            "items": {
+              "$ref": "#/components/schemas/CompanyResource"
+            }
+          },
+          "characters": {
+            "type": "array",
+            "description": "Con `include=characters`: los 25 primeros, con su actor de voz.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "character": {
+                  "$ref": "#/components/schemas/CharacterResource"
+                },
+                "voice_actor": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PersonResource"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "role",
+                "character",
+                "voice_actor"
+              ]
+            }
+          },
+          "staff": {
+            "type": "array",
+            "description": "Con `include=staff`: los 25 primeros.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "person": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PersonResource"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "roles",
+                "person"
+              ]
+            }
+          },
+          "relations": {
+            "type": "array",
+            "description": "Con `include=relations`.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "relation": {
+                  "type": "string"
+                },
+                "media": {
+                  "$ref": "#/components/schemas/MediaResource"
+                }
+              },
+              "required": [
+                "relation",
+                "media"
+              ]
+            }
+          },
+          "external_links": {
+            "type": "array",
+            "description": "Con `include=external_links`.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "site": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "country": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "site",
+                "url",
+                "country"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "format",
+          "status",
+          "title",
+          "season",
+          "start_date",
+          "end_date",
+          "episodes",
+          "episode_duration",
+          "chapters",
+          "volumes",
+          "source",
+          "country",
+          "demography",
+          "genres",
+          "is_adult",
+          "cover",
+          "banner",
+          "color",
+          "stats",
+          "external_ids",
+          "url",
+          "updated_at"
+        ],
+        "title": "MediaResource"
+      },
+      "PersonResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "full": {
+                "type": "string"
+              },
+              "first": {
+                "type": "string"
+              },
+              "last": {
+                "type": "string"
+              },
+              "native": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "full",
+              "first",
+              "last",
+              "native"
+            ]
+          },
+          "birth_date": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "month": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "day": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "year",
+              "month",
+              "day"
+            ]
+          },
+          "death_date": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "month": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "day": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "year",
+              "month",
+              "day"
+            ]
+          },
+          "image": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "medium": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "medium"
+            ]
+          },
+          "favorites_count": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "characters": {
+            "type": "array",
+            "description": "Con `include=characters`: hasta 50 papeles de voz.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "character": {
+                  "$ref": "#/components/schemas/CharacterResource"
+                },
+                "media": {
+                  "$ref": "#/components/schemas/MediaResource"
+                }
+              },
+              "required": [
+                "role",
+                "character",
+                "media"
+              ]
+            }
+          },
+          "staff": {
+            "type": "array",
+            "description": "Con `include=staff`: hasta 50 créditos de staff.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "media": {
+                  "$ref": "#/components/schemas/MediaResource"
+                }
+              },
+              "required": [
+                "roles",
+                "media"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "birth_date",
+          "death_date",
+          "image",
+          "favorites_count",
+          "url"
+        ],
+        "title": "PersonResource"
+      },
+      "UserResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "avatar": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "medium": {
+                "type": "string"
+              },
+              "large": {
+                "type": "string"
+              }
+            }
+          },
+          "banner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "avatar",
+          "banner",
+          "url",
+          "created_at"
+        ],
+        "title": "UserResource"
+      }
+    },
+    "responses": {
+      "ThrottleRequestsException": {
+        "description": "Demasiadas peticiones. Espera antes de reintentar.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "rate_limited"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Demasiadas peticiones. Espera antes de reintentar."
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      },
+      "ValidationException": {
+        "description": "Los datos enviados no son válidos.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "validation_failed"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Los datos enviados no son válidos."
+                      ]
+                    },
+                    "fields": {
+                      "type": "object",
+                      "description": "Errores por campo.",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message",
+                    "fields"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      },
+      "ModelNotFoundException": {
+        "description": "Recurso no encontrado.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "not_found"
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Recurso no encontrado."
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ]
+                }
+              },
+              "required": [
+                "error"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
