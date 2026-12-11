@@ -33,7 +33,7 @@ Los errores usan los códigos de estado HTTP y un cuerpo con el mismo formato si
 | 405 | `method_not_allowed` | Método HTTP no admitido en esa ruta |
 | 422 | `validation_failed` | Algún parámetro no es válido. Trae `fields` |
 | 429 | `rate_limited` | Has superado el [límite](./limites). Trae la cabecera `Retry-After` |
-| 500 | `server_error` | Error nuestro. Si se repite, [avísanos](https://github.com/jrav-dev/kanpaiwiki-api-docs/issues) |
+| 500 | `server_error` | Error nuestro. Si se repite, [avísanos](https://github.com/Kanpaiwiki/kanpaiwiki-api-docs/issues) |
 
 Los errores `401` incluyen la cabecera `WWW-Authenticate`.
 

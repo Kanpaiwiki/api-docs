@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 import { useSidebar } from 'vitepress-openapi'
 import spec from '../public/openapi.json' with { type: 'json' }
 
-const REPO = 'https://github.com/jrav-dev/kanpaiwiki-api-docs'
+const REPO = 'https://github.com/Kanpaiwiki/kanpaiwiki-api-docs'
 
 const reference = useSidebar({ spec, linkPrefix: '/referencia/' })
 
