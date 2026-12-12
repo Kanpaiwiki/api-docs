@@ -38,6 +38,7 @@ export default defineConfig({
     nav: [
       { text: 'Guía', link: '/guia/', activeMatch: '^/guia/' },
       { text: 'Referencia', link: '/referencia/', activeMatch: '^/referencia/' },
+      { text: 'Apps', link: '/apps/', activeMatch: '^/apps/' },
       { text: 'Changelog', link: '/changelog' },
       { text: 'KanpaiWiki', link: 'https://kanpaiwiki.com' },
     ],
@@ -96,7 +97,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Documentación de la API pública de <a href="https://kanpaiwiki.com">KanpaiWiki</a>.',
+      message: 'Documentación de la API pública de <a href="https://kanpaiwiki.com">KanpaiWiki</a> · <a href="/terminos">Términos de uso de la API</a>',
     },
 
     // Textos de la interfaz en español

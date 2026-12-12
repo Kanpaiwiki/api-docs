@@ -1,6 +1,6 @@
 # Primeros pasos
 
-La API pública de KanpaiWiki da acceso de solo lectura al catálogo (obras, personajes, personas, compañías y calendario de emisión) y a los perfiles y listas públicas de los usuarios.
+La API pública de KanpaiWiki da acceso de solo lectura al catálogo (obras, personajes, personas, compañías y calendario de emisión) y a los perfiles y listas públicas de los usuarios. Con permiso de cada usuario, tu app también puede leer y cambiar su lista y sus favoritos (ver [Autenticación](./autenticacion)).
 
 - **URL base:** `https://api.kanpaiwiki.com/api/public/v1`
 - **Formato:** JSON, REST, `GET` con parámetros en la URL.
@@ -72,3 +72,6 @@ La [referencia](/referencia/) detalla cada parámetro y la forma exacta de cada 
 - Solo se expone contenido publicado. El contenido adulto no aparece salvo con el token de un usuario que lo tenga activado (ver [Autenticación](./autenticacion)).
 - De momento no se incluyen sinopsis, biografías ni descripciones.
 - Enlaza a la ficha de KanpaiWiki cuando muestres sus datos: cada objeto trae su `url`.
+- Usar la API implica aceptar sus [términos de uso](/terminos).
+
+¿Has hecho algo con la API? [Añádelo a la lista de apps](/apps/#anade-tu-app).

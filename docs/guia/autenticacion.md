@@ -10,7 +10,7 @@ La API tiene tres niveles de acceso. Para leer el catálogo no hace falta ningun
 
 ## Registrar una app
 
-Con tu cuenta de KanpaiWiki, ve a **Ajustes → Desarrollador** ([kanpaiwiki.com/settings/desarrollador](https://kanpaiwiki.com/settings/desarrollador)) y crea una app. Cada cuenta puede tener hasta 5.
+Con tu cuenta de KanpaiWiki, ve a **Ajustes → Desarrollador** ([kanpaiwiki.com/settings/desarrollador](https://kanpaiwiki.com/settings/desarrollador)) y crea una app. Cada cuenta puede tener hasta 5. Al crearla aceptas los [términos de uso de la API](/terminos).
 
 | Campo | Para qué |
 |-------|----------|

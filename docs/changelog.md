@@ -4,6 +4,11 @@ Cambios de la API pública, del más reciente al más antiguo.
 
 ## 2026-12
 
+**Términos de uso y lista de apps.**
+
+- [Términos de uso de la API](/terminos): qué se puede hacer con la API y sus datos, atribución y datos de los usuarios.
+- [Apps](/apps/): lista de apps que usan la API. Añade la tuya con un pull request.
+
 **Datos del usuario (`/me`).**
 
 - `GET /me`: el usuario del token.

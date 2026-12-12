@@ -6,6 +6,7 @@ import '@fontsource/baloo-2/latin-600.css'
 import '@fontsource/baloo-2/latin-700.css'
 import 'vitepress-openapi/dist/style.css'
 import './style.css'
+import AppsList from './components/AppsList.vue'
 
 export default {
   extends: DefaultTheme,
@@ -17,5 +18,6 @@ export default {
       },
     })
     theme.enhanceApp(ctx)
+    ctx.app.component('AppsList', AppsList)
   },
 } satisfies Theme
