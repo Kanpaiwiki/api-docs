@@ -153,5 +153,18 @@ Pide solo los que necesites, separados por espacios en `scope`:
 | `lists:write` | Crear, editar y borrar entradas de sus listas |
 | `favorites:read` | Sus favoritos |
 | `favorites:write` | Añadir y quitar favoritos |
+| `notifications:read` | Sus notificaciones y cuántas tiene sin leer |
+| `notifications:write` | Marcar sus notificaciones como leídas |
 
 Los endpoints que los usan están en la sección **Mi cuenta** de la [referencia](/referencia/). Para llevar la lista de un usuario al día desde tu app, mira [Sincronizar listas](./sincronizar).
+
+## Extensiones de navegador
+
+Una extensión es una app **sin servidor**: regístrala así y usa PKCE. Para el inicio de sesión, la API de identidad del navegador abre la página de autorización y te devuelve la URL de vuelta:
+
+- **Chrome y navegadores Chromium**: `chrome.identity.launchWebAuthFlow`, con la URL de redirección `https://<id-de-la-extensión>.chromiumapp.org/` (la da `chrome.identity.getRedirectURL()`).
+- **Firefox**: `browser.identity.launchWebAuthFlow`, con la URL que da `browser.identity.getRedirectURL()`.
+
+Pon esa URL en las URLs de redirección de tu app. Guarda los tokens en el almacenamiento de la extensión (`chrome.storage.local`), nunca en el de una página web.
+
+Para un contador de notificaciones, consulta [`GET /me/notifications/unread-count`](/referencia/me-notifications-unread-count) como mucho una vez por minuto (por ejemplo, con `chrome.alarms`).

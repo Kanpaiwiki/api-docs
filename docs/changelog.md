@@ -4,6 +4,13 @@ Cambios de la API pública, del más reciente al más antiguo.
 
 ## 2026-12
 
+**Notificaciones y calendario propio.**
+
+- Permisos nuevos `notifications:read` y `notifications:write`.
+- `GET /me/notifications` (con `unread=true` para ver solo las no leídas), `GET /me/notifications/unread-count`, `POST /me/notifications/{id}/read` y `POST /me/notifications/read-all`. Cada notificación trae la frase lista para mostrar (`message`), enlace e imagen.
+- `GET /me/schedule`: próximos episodios de las obras de la lista del usuario.
+- Guía para [extensiones de navegador](/guia/autenticacion#extensiones-de-navegador).
+
 **Términos de uso y lista de apps.**
 
 - [Términos de uso de la API](/terminos): qué se puede hacer con la API y sus datos, atribución y datos de los usuarios.

@@ -94,6 +94,10 @@ Con `updated_since`:
 Si el usuario quita una obra de su lista, no sale en la sincronización incremental. Haz de vez en cuando una sincronización completa (sin `updated_since`) y quita de tu lado lo que ya no esté.
 :::
 
+## Próximos episodios
+
+[`GET /me/schedule`](/referencia/me-schedule) es el [calendario](/referencia/schedule) filtrado por la lista del usuario: por defecto, lo que está viendo (`WATCHING`) o repitiendo (`REPEATING`), de ahora a 7 días. Con `status=WATCHING,PLANNING` también salen las que tiene pendientes. Necesita `lists:read`.
+
 ## Favoritos
 
 Con `favorites:read` y `favorites:write`:

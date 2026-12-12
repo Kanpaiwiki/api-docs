@@ -1289,6 +1289,126 @@
         "security": []
       }
     },
+    "/me/schedule": {
+      "get": {
+        "operationId": "me-schedule",
+        "description": "Como el calendario general, pero solo con las obras de la lista del\nusuario del token. Por defecto, las que está viendo (`WATCHING`) o\nrepitiendo (`REPEATING`); `status` admite varios estados separados por\ncomas (p. ej. `WATCHING,PLANNING`). Permiso: `lists:read`.",
+        "summary": "Mi calendario",
+        "tags": [
+          "Calendario"
+        ],
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Estados de la lista, separados por comas. Por defecto `WATCHING,REPEATING`.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^(WATCHING|COMPLETED|PLANNING|DROPPED|PAUSED|REPEATING)(,(WATCHING|COMPLETED|PLANNING|DROPPED|PAUSED|REPEATING))*$"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AiringResource"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
+    },
     "/users/{username}": {
       "get": {
         "operationId": "users-show",
@@ -2146,6 +2266,247 @@
           }
         }
       }
+    },
+    "/me/notifications": {
+      "get": {
+        "operationId": "me-notifications-index",
+        "description": "De la más reciente a la más antigua. Con `unread=true`, solo las no\nleídas. Permiso: `notifications:read`.",
+        "summary": "Mis notificaciones",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "unread",
+            "in": "query",
+            "description": "`true` para ver solo las no leídas.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "true",
+                "false",
+                "1",
+                "0",
+                null
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NotificationResource"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "next_cursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
+    },
+    "/me/notifications/unread-count": {
+      "get": {
+        "operationId": "me-notifications-unread-count",
+        "description": "Para el contador de un icono o para avisar de notificaciones nuevas.\nSi lo consultas periódicamente, hazlo como mucho una vez por minuto.\nPermiso: `notifications:read`.",
+        "summary": "Número de no leídas",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "unread_count": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "unread_count"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
+    },
+    "/me/notifications/read-all": {
+      "post": {
+        "operationId": "me-notifications-read-all",
+        "description": "Permiso: `notifications:write`.",
+        "summary": "Marcar todas como leídas",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "unread_count": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "unread_count"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
+    },
+    "/me/notifications/{id}/read": {
+      "post": {
+        "operationId": "me-notifications-read",
+        "description": "Devuelve la notificación ya leída. También se marca en la web y en el\nresto de apps del usuario. Permiso: `notifications:write`.",
+        "summary": "Marcar como leída",
+        "tags": [
+          "Mi cuenta"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/NotificationResource"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "404": {
+            "$ref": "#/components/responses/ModelNotFoundException"
+          },
+          "429": {
+            "$ref": "#/components/responses/ThrottleRequestsException"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2927,6 +3288,98 @@
           "updated_at"
         ],
         "title": "MediaResource"
+      },
+      "NotificationResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "UUID."
+          },
+          "kind": {
+            "type": "string",
+            "description": "Tipo de aviso: `new_follower`, `new_episode`, `activity_liked`… Pueden\naparecer tipos nuevos: muestra `message` si no conoces el tipo."
+          },
+          "message": {
+            "type": "string",
+            "description": "Frase lista para mostrar, en español."
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Adónde lleva en la web, o null."
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Portada de la obra o avatar de quien la genera, si hay."
+          },
+          "actor": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Usuario que la genera (te sigue, comenta…), o null.",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              },
+              "avatar": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "username",
+              "avatar"
+            ]
+          },
+          "media_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Obra relacionada (estrenos, episodios, tráileres), o null."
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "read_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "message",
+          "url",
+          "image",
+          "actor",
+          "media_id",
+          "read",
+          "read_at",
+          "created_at"
+        ],
+        "title": "NotificationResource"
       },
       "OwnListEntryResource": {
         "type": "object",
