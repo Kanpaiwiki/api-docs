@@ -12,7 +12,7 @@ Webs, apps, extensiones y bots que usan la API pública de KanpaiWiki.
 
 ## Añade tu app
 
-La lista vive en el [repositorio de esta documentación](https://github.com/Kanpaiwiki/kanpaiwiki-api-docs). Para añadir la tuya, abre un pull request que añada una entrada a [`docs/apps/apps.json`](https://github.com/Kanpaiwiki/kanpaiwiki-api-docs/blob/main/docs/apps/apps.json):
+La lista vive en el [repositorio de esta documentación](https://github.com/Kanpaiwiki/api-docs). Para añadir la tuya, abre un pull request que añada una entrada a [`docs/apps/apps.json`](https://github.com/Kanpaiwiki/api-docs/blob/main/docs/apps/apps.json):
 
 ```json
 {

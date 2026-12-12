@@ -82,4 +82,4 @@ Podemos actualizar estos términos. Publicaremos cada cambio relevante en esta p
 
 Estos términos se rigen por la legislación española.
 
-Para dudas sobre la API, abre una incidencia en el [repositorio de la documentación](https://github.com/Kanpaiwiki/kanpaiwiki-api-docs/issues) o escríbenos en [Discord](https://discord.com/invite/9WjnB3fWXu).
+Para dudas sobre la API, abre una incidencia en el [repositorio de la documentación](https://github.com/Kanpaiwiki/api-docs/issues) o escríbenos en [Discord](https://discord.com/invite/9WjnB3fWXu).
