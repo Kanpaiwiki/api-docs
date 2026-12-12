@@ -11,6 +11,7 @@
   },
   "devDependencies": {
     "@fontsource/baloo-2": "^5.3.1",
+    "simple-icons": "^16.40.0",
     "vitepress": "^1.6.4",
     "vitepress-openapi": "^0.2.23",
     "vue": "^3.5.47"
