@@ -29,7 +29,7 @@ export default {
   },
 
   editLink: 'Editar esta página en GitHub',
-  footer: 'Documentación de la API pública de <a href="https://kanpaiwiki.com">KanpaiWiki</a> · <a href="/terminos">Términos de uso de la API</a>',
+  footer: 'Documentación de la API pública de <a href="https://kanpaiwiki.com">KanpaiWiki</a> · <a href="/terms">Términos de uso de la API</a>',
   outline: 'En esta página',
   docFooter: { prev: 'Anterior', next: 'Siguiente' },
   lastUpdated: 'Actualizado',

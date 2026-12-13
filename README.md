@@ -15,8 +15,8 @@ Documentación de la API pública de [KanpaiWiki](https://kanpaiwiki.com): guía
 ```
 docs/
 ├── index.md                 Portada
-├── guia/                    Guías escritas a mano (markdown)
-├── referencia/
+├── guide/                   Guías escritas a mano (markdown)
+├── reference/
 │   ├── index.md             Introducción a la referencia
 │   └── [operationId].md     Una página por endpoint, generada desde openapi.json
 ├── changelog.md

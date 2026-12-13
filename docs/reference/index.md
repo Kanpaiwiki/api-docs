@@ -17,4 +17,4 @@ Cada página permite probar el endpoint desde el navegador.
 | Calendario | [`GET /schedule`](./schedule) |
 | Usuarios | [`GET /users/{username}`](./users-show) · [`GET /users/{username}/list`](./users-list) |
 
-Formato general, paginación y errores: ver la [guía](/guia/).
+Formato general, paginación y errores: ver la [guía](/guide/).

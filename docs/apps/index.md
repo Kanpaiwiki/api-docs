@@ -45,7 +45,7 @@ La lista vive en el [repositorio de esta documentación](https://github.com/Kanp
 Revisamos cada propuesta antes de aceptarla. Para entrar en la lista, la app tiene que:
 
 - Funcionar y usar de verdad la API pública.
-- Cumplir los [términos de uso de la API](/terminos).
+- Cumplir los [términos de uso de la API](/terms).
 - No llamarse ni presentarse como una app oficial de KanpaiWiki. La sección «Oficiales» (campo `official`) es solo para las que hace el propio KanpaiWiki.
 
 Si una app deja de funcionar o incumple los términos, la quitamos de la lista.

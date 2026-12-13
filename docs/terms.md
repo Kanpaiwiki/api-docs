@@ -18,7 +18,7 @@ Una forma de que webs, apps y bots de terceros lean el catálogo de KanpaiWiki y
 ## 2. Tu app y tus credenciales
 
 - Eres responsable de lo que haga tu app y de todas las peticiones hechas con tus credenciales.
-- Guarda en secreto el secreto de cliente y los tokens. No los publiques en repositorios ni los metas en apps que se ejecutan en el dispositivo o el navegador: para eso están las apps sin servidor, con PKCE (ver [Autenticación](/guia/autenticacion)).
+- Guarda en secreto el secreto de cliente y los tokens. No los publiques en repositorios ni los metas en apps que se ejecutan en el dispositivo o el navegador: para eso están las apps sin servidor, con PKCE (ver [Autenticación](/guide/authentication)).
 - Si crees que se han filtrado, regenera el secreto o borra la app desde **Ajustes → Desarrollador**.
 - El nombre, la descripción y la web de tu app deben ser veraces: es lo que verán los usuarios antes de darle acceso.
 
@@ -32,7 +32,7 @@ No está permitido:
 
 - **Descargar el catálogo de forma masiva** o sistemática para copiarlo, crear una réplica de KanpaiWiki o un servicio que la sustituya, o redistribuir la base de datos, para cualquier fin.
 - **Vender o revender** el acceso a la API o los datos obtenidos de ella.
-- **Saltarse los [límites](/guia/limites)**, por ejemplo repartiendo las peticiones entre varias apps, cuentas o IPs.
+- **Saltarse los [límites](/guide/limits)**, por ejemplo repartiendo las peticiones entre varias apps, cuentas o IPs.
 - **Hacerse pasar por KanpaiWiki**: usar su nombre o su logo de forma que parezca una app oficial o respaldada por nosotros.
 - Usar los datos de los usuarios para algo distinto de lo que han autorizado (ver el [apartado 6](#_6-datos-de-los-usuarios)).
 - Usar la API para enviar spam, acosar a otros usuarios, eludir la moderación o perjudicar el funcionamiento de KanpaiWiki.
@@ -63,7 +63,7 @@ Puedes enlazar las imágenes con las URL que devuelve la API o guardarlas en cac
 ## 8. Disponibilidad y cambios
 
 - La API se ofrece «tal cual», sin garantía de que esté siempre disponible ni libre de errores.
-- Podemos cambiar los límites, añadir o retirar funciones y sacar versiones nuevas. Los cambios incompatibles siguen la política de [Versiones](/guia/versiones) y se anuncian en el [changelog](/changelog).
+- Podemos cambiar los límites, añadir o retirar funciones y sacar versiones nuevas. Los cambios incompatibles siguen la política de [Versiones](/guide/versions) y se anuncian en el [changelog](/changelog).
 - Podemos dejar de ofrecer la API, avisando con antelación razonable siempre que sea posible.
 
 ## 9. Suspensión

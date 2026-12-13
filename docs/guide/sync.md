@@ -1,6 +1,6 @@
 # Sincronizar listas
 
-Cómo llevar la lista de un usuario entre tu app y KanpaiWiki: el caso típico de un lector o un reproductor que apunta por dónde va el usuario. Necesitas un token de usuario con `lists:read` y `lists:write` (ver [Autenticación](./autenticacion)).
+Cómo llevar la lista de un usuario entre tu app y KanpaiWiki: el caso típico de un lector o un reproductor que apunta por dónde va el usuario. Necesitas un token de usuario con `lists:read` y `lists:write` (ver [Autenticación](./authentication)).
 
 ## Las entradas
 
@@ -8,7 +8,7 @@ Cada entrada es una obra de la lista del usuario:
 
 | Campo | Tipo | Notas |
 |-------|------|-------|
-| `media` | objeto | La obra, con el mismo formato que [`GET /media/{id}`](/referencia/media-show) |
+| `media` | objeto | La obra, con el mismo formato que [`GET /media/{id}`](/reference/media-show) |
 | `status` | texto | `WATCHING`, `COMPLETED`, `PLANNING`, `DROPPED`, `PAUSED` o `REPEATING` |
 | `score` | entero o `null` | Siempre de 1 a 100. Si tu app usa otra escala (10 puntos, 5 estrellas), convierte |
 | `progress` | entero | Episodios o capítulos vistos/leídos |
@@ -21,13 +21,13 @@ Cada entrada es una obra de la lista del usuario:
 
 ## Leer la lista
 
-[`GET /me/list`](/referencia/me-list-index) devuelve toda la lista, privadas incluidas, de la última modificada a la más antigua. Filtra con `type` (`ANIME`, `MANGA`, `SERIE`, `MOVIE`) y `status`.
+[`GET /me/list`](/reference/me-list-index) devuelve toda la lista, privadas incluidas, de la última modificada a la más antigua. Filtra con `type` (`ANIME`, `MANGA`, `SERIE`, `MOVIE`) y `status`.
 
-Para una sola obra: [`GET /me/list/{mediaId}`](/referencia/me-list-show), o `404 not_in_list` si no está.
+Para una sola obra: [`GET /me/list/{mediaId}`](/reference/me-list-show), o `404 not_in_list` si no está.
 
 ## Emparejar tus obras
 
-Si tu app ya tiene los ids de AniList o MyAnimeList, [`GET /media/lookup`](/referencia/media-lookup) te da los de KanpaiWiki de hasta 50 en una petición. Guárdalos: son estables.
+Si tu app ya tiene los ids de AniList o MyAnimeList, [`GET /media/lookup`](/reference/media-lookup) te da los de KanpaiWiki de hasta 50 en una petición. Guárdalos: son estables.
 
 ## Escribir
 
@@ -65,14 +65,14 @@ Para quitar la puntuación, `"score": null`.
 
 ### Reemplazar la entrada
 
-[`PUT /me/list/{mediaId}`](/referencia/me-list-replace) guarda exactamente lo que envías, sin reglas automáticas: lo que no mandes vuelve a su valor por defecto (sin puntuar, progreso 0, sin fechas, pública). `status` es obligatorio. Úsalo si tu app es la que manda sobre la entrada completa.
+[`PUT /me/list/{mediaId}`](/reference/me-list-replace) guarda exactamente lo que envías, sin reglas automáticas: lo que no mandes vuelve a su valor por defecto (sin puntuar, progreso 0, sin fechas, pública). `status` es obligatorio. Úsalo si tu app es la que manda sobre la entrada completa.
 
 ### Quitar de la lista
 
-[`DELETE /me/list/{mediaId}`](/referencia/me-list-destroy) responde `204`, también si ya no estaba.
+[`DELETE /me/list/{mediaId}`](/reference/me-list-destroy) responde `204`, también si ya no estaba.
 
 ::: tip Lo mismo que en la web
-Los cambios por la API generan la misma actividad en el perfil del usuario y cuentan para sus estadísticas e insignias. Si apuntas muchas entradas de golpe (una importación), espacia las peticiones: respeta los [límites](./limites).
+Los cambios por la API generan la misma actividad en el perfil del usuario y cuentan para sus estadísticas e insignias. Si apuntas muchas entradas de golpe (una importación), espacia las peticiones: respeta los [límites](./limits).
 :::
 
 ## Sincronización incremental
@@ -96,11 +96,11 @@ Si el usuario quita una obra de su lista, no sale en la sincronización incremen
 
 ## Próximos episodios
 
-[`GET /me/schedule`](/referencia/me-schedule) es el [calendario](/referencia/schedule) filtrado por la lista del usuario: por defecto, lo que está viendo (`WATCHING`) o repitiendo (`REPEATING`), de ahora a 7 días. Con `status=WATCHING,PLANNING` también salen las que tiene pendientes. Necesita `lists:read`.
+[`GET /me/schedule`](/reference/me-schedule) es el [calendario](/reference/schedule) filtrado por la lista del usuario: por defecto, lo que está viendo (`WATCHING`) o repitiendo (`REPEATING`), de ahora a 7 días. Con `status=WATCHING,PLANNING` también salen las que tiene pendientes. Necesita `lists:read`.
 
 ## Favoritos
 
 Con `favorites:read` y `favorites:write`:
 
-- [`GET /me/favorites?type=media`](/referencia/me-favorites-index): favoritos de un tipo (`media`, `character`, `person` o `company`), el último añadido primero.
-- [`PUT /me/favorites/{type}/{id}`](/referencia/me-favorites-store) y [`DELETE …`](/referencia/me-favorites-destroy): añadir o quitar. Responden `204` aunque ya estuviera (o ya no estuviera).
+- [`GET /me/favorites?type=media`](/reference/me-favorites-index): favoritos de un tipo (`media`, `character`, `person` o `company`), el último añadido primero.
+- [`PUT /me/favorites/{type}/{id}`](/reference/me-favorites-store) y [`DELETE …`](/reference/me-favorites-destroy): añadir o quitar. Responden `204` aunque ya estuviera (o ya no estuviera).

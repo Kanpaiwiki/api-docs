@@ -1,7 +1,7 @@
 import { usePaths } from 'vitepress-openapi'
 import spec from '../public/openapi.json' with { type: 'json' }
 
-// Una página por endpoint: /referencia/{operationId}
+// Una página por endpoint: /reference/{operationId}
 export default {
   paths() {
     return usePaths({ spec })

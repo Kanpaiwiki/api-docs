@@ -6,7 +6,7 @@ import type { Messages } from './i18n/index'
 
 const REPO = 'https://github.com/Kanpaiwiki/api-docs'
 
-const reference = useSidebar({ spec, linkPrefix: '/referencia/' })
+const reference = useSidebar({ spec, linkPrefix: '/reference/' })
 
 /**
  * Lo que cambia por idioma: textos de la interfaz, menú y barra lateral.
@@ -21,32 +21,32 @@ function locale(m: Messages, prefix = '') {
     themeConfig: {
       siteTitle: m.title,
       nav: [
-        { text: m.nav.guide, link: `${prefix}/guia/`, activeMatch: `^${prefix}/guia/` },
-        { text: m.nav.reference, link: `${prefix}/referencia/`, activeMatch: `^${prefix}/referencia/` },
+        { text: m.nav.guide, link: `${prefix}/guide/`, activeMatch: `^${prefix}/guide/` },
+        { text: m.nav.reference, link: `${prefix}/reference/`, activeMatch: `^${prefix}/reference/` },
         { text: m.nav.apps, link: `${prefix}/apps/`, activeMatch: `^${prefix}/apps/` },
         { text: m.nav.changelog, link: `${prefix}/changelog` },
         { text: 'KanpaiWiki', link: 'https://kanpaiwiki.com' },
       ],
 
       sidebar: {
-        [`${prefix}/guia/`]: [
+        [`${prefix}/guide/`]: [
           {
             text: m.sidebar.guide,
             items: [
-              { text: m.sidebar.start, link: `${prefix}/guia/` },
-              { text: m.sidebar.auth, link: `${prefix}/guia/autenticacion` },
-              { text: m.sidebar.sync, link: `${prefix}/guia/sincronizar` },
-              { text: m.sidebar.limits, link: `${prefix}/guia/limites` },
-              { text: m.sidebar.pagination, link: `${prefix}/guia/paginacion` },
-              { text: m.sidebar.errors, link: `${prefix}/guia/errores` },
-              { text: m.sidebar.format, link: `${prefix}/guia/formato` },
-              { text: m.sidebar.versions, link: `${prefix}/guia/versiones` },
+              { text: m.sidebar.start, link: `${prefix}/guide/` },
+              { text: m.sidebar.auth, link: `${prefix}/guide/authentication` },
+              { text: m.sidebar.sync, link: `${prefix}/guide/sync` },
+              { text: m.sidebar.limits, link: `${prefix}/guide/limits` },
+              { text: m.sidebar.pagination, link: `${prefix}/guide/pagination` },
+              { text: m.sidebar.errors, link: `${prefix}/guide/errors` },
+              { text: m.sidebar.format, link: `${prefix}/guide/format` },
+              { text: m.sidebar.versions, link: `${prefix}/guide/versions` },
             ],
           },
         ],
         // Los grupos de endpoints salen de la spec (en el idioma de la API)
-        [`${prefix}/referencia/`]: [
-          { text: m.sidebar.reference, items: [{ text: m.sidebar.intro, link: `${prefix}/referencia/` }] },
+        [`${prefix}/reference/`]: [
+          { text: m.sidebar.reference, items: [{ text: m.sidebar.intro, link: `${prefix}/reference/` }] },
           ...reference.generateSidebarGroups(),
         ],
       },

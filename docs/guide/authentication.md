@@ -10,7 +10,7 @@ La API tiene tres niveles de acceso. Para leer el catálogo no hace falta ningun
 
 ## Registrar una app
 
-Con tu cuenta de KanpaiWiki, ve a **Ajustes → Desarrollador** ([kanpaiwiki.com/settings/developer](https://kanpaiwiki.com/settings/developer)) y crea una app. Cada cuenta puede tener hasta 5. Al crearla aceptas los [términos de uso de la API](/terminos).
+Con tu cuenta de KanpaiWiki, ve a **Ajustes → Desarrollador** ([kanpaiwiki.com/settings/developer](https://kanpaiwiki.com/settings/developer)) y crea una app. Cada cuenta puede tener hasta 5. Al crearla aceptas los [términos de uso de la API](/terms).
 
 | Campo | Para qué |
 |-------|----------|
@@ -24,7 +24,7 @@ Al crearla verás su `client_id` y, si tiene servidor, su `client_secret`. **El 
 
 ## Comprobar cómo te identifica la API
 
-[`GET /`](/referencia/status) devuelve cómo se ha identificado la petición:
+[`GET /`](/reference/status) devuelve cómo se ha identificado la petición:
 
 ```bash
 curl https://api.kanpaiwiki.com/api/public/v1
@@ -156,7 +156,7 @@ Pide solo los que necesites, separados por espacios en `scope`:
 | `notifications:read` | Sus notificaciones y cuántas tiene sin leer |
 | `notifications:write` | Marcar sus notificaciones como leídas |
 
-Los endpoints que los usan están en la sección **Mi cuenta** de la [referencia](/referencia/). Para llevar la lista de un usuario al día desde tu app, mira [Sincronizar listas](./sincronizar).
+Los endpoints que los usan están en la sección **Mi cuenta** de la [referencia](/reference/). Para llevar la lista de un usuario al día desde tu app, mira [Sincronizar listas](./sync).
 
 ## Extensiones de navegador
 
@@ -167,4 +167,4 @@ Una extensión es una app **sin servidor**: regístrala así y usa PKCE. Para el
 
 Pon esa URL en las URLs de redirección de tu app. Guarda los tokens en el almacenamiento de la extensión (`chrome.storage.local`), nunca en el de una página web.
 
-Para un contador de notificaciones, consulta [`GET /me/notifications/unread-count`](/referencia/me-notifications-unread-count) como mucho una vez por minuto (por ejemplo, con `chrome.alarms`).
+Para un contador de notificaciones, consulta [`GET /me/notifications/unread-count`](/reference/me-notifications-unread-count) como mucho una vez por minuto (por ejemplo, con `chrome.alarms`).

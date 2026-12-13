@@ -2,7 +2,7 @@
 
 ## Respuestas
 
-Todo va dentro de `data`. Los listados añaden `meta` para [paginar](./paginacion):
+Todo va dentro de `data`. Los listados añaden `meta` para [paginar](./pagination):
 
 ```json
 { "data": { "id": 350, … } }
@@ -19,7 +19,7 @@ Las fichas devuelven lo básico; lo demás se pide con `include`, separado por c
 curl "https://api.kanpaiwiki.com/api/public/v1/media/350?include=studios,characters,staff"
 ```
 
-Cada endpoint indica en la [referencia](/referencia/) qué admite y cuántos elementos devuelve como máximo. Un valor no admitido devuelve `400 invalid_include`.
+Cada endpoint indica en la [referencia](/reference/) qué admite y cuántos elementos devuelve como máximo. Un valor no admitido devuelve `400 invalid_include`.
 
 ## Valores fijos
 
@@ -51,7 +51,7 @@ Pueden aparecer valores nuevos con el tiempo: trata los desconocidos sin romper.
 "birth_date": { "year": null, "month": 3, "day": 14 }
 ```
 
-Los episodios del [calendario](/referencia/schedule) traen además `timezone`, la zona horaria en la que se emiten (por defecto `Asia/Tokyo`).
+Los episodios del [calendario](/reference/schedule) traen además `timezone`, la zona horaria en la que se emiten (por defecto `Asia/Tokyo`).
 
 ## Imágenes
 
