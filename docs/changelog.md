@@ -4,6 +4,11 @@ Cambios de la API pública, del más reciente al más antiguo.
 
 ## 2026-12
 
+**Textos de las respuestas en inglés.**
+
+- El `message` de los errores, incluidos los de `fields`, va en inglés. El `code` no cambia: es lo que tu app debe comparar.
+- El `message` de las notificaciones (`/me/notifications`) también va en inglés. Para mostrarlas en otro idioma, monta la frase a partir de `kind` y del resto de campos. Los nombres de obras, hilos e insignias y el texto de los avisos van tal cual.
+
 **Notificaciones y calendario propio.**
 
 - Permisos nuevos `notifications:read` y `notifications:write`.

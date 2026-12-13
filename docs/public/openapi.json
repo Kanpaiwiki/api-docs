@@ -3302,7 +3302,7 @@
           },
           "message": {
             "type": "string",
-            "description": "Frase lista para mostrar, en español."
+            "description": "Frase lista para mostrar, en inglés. Para mostrarla en otro idioma,\nmóntala tú a partir de `kind` y del resto de campos."
           },
           "url": {
             "type": [
@@ -3674,7 +3674,7 @@
     },
     "responses": {
       "ThrottleRequestsException": {
-        "description": "Demasiadas peticiones. Espera antes de reintentar.",
+        "description": "Too many requests. Wait before retrying.",
         "content": {
           "application/json": {
             "schema": {
@@ -3692,7 +3692,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "Demasiadas peticiones. Espera antes de reintentar."
+                        "Too many requests. Wait before retrying."
                       ]
                     }
                   },
@@ -3710,7 +3710,7 @@
         }
       },
       "ValidationException": {
-        "description": "Los datos enviados no son válidos.",
+        "description": "The given data is invalid.",
         "content": {
           "application/json": {
             "schema": {
@@ -3728,7 +3728,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "Los datos enviados no son válidos."
+                        "The given data is invalid."
                       ]
                     },
                     "fields": {
@@ -3757,7 +3757,7 @@
         }
       },
       "ModelNotFoundException": {
-        "description": "Recurso no encontrado.",
+        "description": "Resource not found.",
         "content": {
           "application/json": {
             "schema": {
@@ -3775,7 +3775,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "Recurso no encontrado."
+                        "Resource not found."
                       ]
                     }
                   },
@@ -3793,7 +3793,7 @@
         }
       },
       "AuthenticationException": {
-        "description": "Falta autenticación.",
+        "description": "Authentication required.",
         "content": {
           "application/json": {
             "schema": {
@@ -3811,7 +3811,7 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "Falta autenticación."
+                        "Authentication required."
                       ]
                     }
                   },

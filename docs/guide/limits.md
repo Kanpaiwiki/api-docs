@@ -22,7 +22,7 @@ X-RateLimit-Remaining: 29
 La API responde `429` con la cabecera `Retry-After` (segundos que hay que esperar):
 
 ```json
-{ "error": { "code": "rate_limited", "message": "Demasiadas peticiones. Espera antes de reintentar." } }
+{ "error": { "code": "rate_limited", "message": "Too many requests. Wait before retrying." } }
 ```
 
 ## Buenas prácticas

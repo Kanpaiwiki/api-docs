@@ -6,13 +6,13 @@ Los errores usan los códigos de estado HTTP y un cuerpo con el mismo formato si
 {
   "error": {
     "code": "not_found",
-    "message": "Recurso no encontrado."
+    "message": "Resource not found."
   }
 }
 ```
 
 - **`code`** es estable: úsalo en tu código para decidir qué hacer.
-- **`message`** es para personas y puede cambiar; no lo compares.
+- **`message`** es para personas, en inglés, y puede cambiar; no lo compares.
 - Algunos errores añaden campos con más detalle (`fields`, `allowed`…).
 
 ## Códigos
@@ -46,7 +46,7 @@ Parámetro no válido:
 {
   "error": {
     "code": "validation_failed",
-    "message": "Los datos enviados no son válidos.",
+    "message": "The given data is invalid.",
     "fields": { "limit": ["The limit field must be between 1 and 100."] }
   }
 }
@@ -58,7 +58,7 @@ Parámetro no válido:
 {
   "error": {
     "code": "invalid_include",
-    "message": "Valores de `include` no válidos: episodes.",
+    "message": "Invalid `include` values: episodes.",
     "allowed": ["synonyms", "studios", "characters", "staff", "relations", "external_links"]
   }
 }
