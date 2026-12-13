@@ -7,6 +7,7 @@ import '@fontsource/baloo-2/latin-700.css'
 import 'vitepress-openapi/dist/style.css'
 import './style.css'
 import AppsList from './components/AppsList.vue'
+import { DEFAULT_MESSAGES } from '../i18n'
 
 export default {
   extends: DefaultTheme,
@@ -14,7 +15,7 @@ export default {
     useOpenapi({
       spec,
       config: {
-        i18n: { locale: 'es' },
+        i18n: { locale: DEFAULT_MESSAGES.openapi },
       },
     })
     theme.enhanceApp(ctx)

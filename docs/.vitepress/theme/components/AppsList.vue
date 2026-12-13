@@ -5,6 +5,7 @@ import {
   siAndroid, siDiscord, siFirefoxbrowser, siGooglechrome, siIos, siLinux, siMacos, siTelegram,
 } from 'simple-icons'
 import apps from '../../../apps/apps.json'
+import { useMessages } from '../../i18n'
 
 type Category = 'mobile' | 'desktop' | 'web' | 'bot'
 
@@ -24,18 +25,11 @@ interface App {
   official?: boolean
 }
 
-const SECTIONS: { key: Category, title: string }[] = [
-  { key: 'mobile', title: 'Móvil' },
-  { key: 'desktop', title: 'Escritorio' },
-  { key: 'web', title: 'Webs y extensiones' },
-  { key: 'bot', title: 'Bots' },
-]
+const messages = useMessages()
+const m = computed(() => messages().apps)
 
-const USES: Record<string, string> = {
-  catalog: 'catálogo',
-  lists: 'listas',
-  favorites: 'favoritos',
-}
+// Orden de las secciones; el título sale de los textos del idioma
+const SECTIONS: Category[] = ['mobile', 'desktop', 'web', 'bot']
 
 /**
  * Iconos de plataforma: Simple Icons (24×24). Windows y «web» van con un
@@ -54,7 +48,7 @@ const PLATFORMS: Record<string, { title: string, path: string }> = {
   telegram: { title: 'Telegram', path: siTelegram.path },
 }
 
-const byName = (a: App, b: App) => a.name.localeCompare(b.name, 'es')
+const byName = (a: App, b: App) => a.name.localeCompare(b.name, messages().lang)
 
 /**
  * La lista se compila con la web, pero al abrir la página se pide la de la
@@ -86,12 +80,12 @@ onMounted(async () => {
 
 /** Oficiales arriba; luego las de la comunidad por categoría, sin secciones vacías */
 const groups = computed(() => [
-  { key: 'official', title: 'Oficiales', official: true, apps: all.value.filter((a) => a.official).sort(byName) },
-  ...SECTIONS.map((s) => ({
-    key: s.key,
-    title: s.title,
+  { key: 'official', title: m.value.sections.official, official: true, apps: all.value.filter((a) => a.official).sort(byName) },
+  ...SECTIONS.map((key) => ({
+    key,
+    title: m.value.sections[key],
     official: false,
-    apps: all.value.filter((a) => !a.official && a.category === s.key).sort(byName),
+    apps: all.value.filter((a) => !a.official && a.category === key).sort(byName),
   })),
 ].filter((g) => g.apps.length > 0))
 
@@ -102,14 +96,14 @@ const iconSrc = (app: App) => {
   if (!app.icon) return null
   return remote.value ? `${REMOTE}/public/apps/${encodeURIComponent(app.icon)}` : withBase(`/apps/${app.icon}`)
 }
-const usesText = (app: App) => app.uses.map((u) => USES[u] ?? u).join(', ')
+const usesText = (app: App) => app.uses.map((u) => (m.value.uses as Record<string, string>)[u] ?? u).join(', ')
 </script>
 
 <template>
   <template v-if="groups.length">
     <section v-for="group in groups" :key="group.key" class="apps-section">
       <p v-if="group.key === firstCommunity" class="apps-notice">
-        Las apps de la comunidad las han hecho otras personas: KanpaiWiki no las mantiene ni responde por ellas.
+        {{ m.communityNotice }}
       </p>
       <h2 :id="`apps-${group.key}`" class="apps-heading">{{ group.title }}</h2>
 
@@ -121,10 +115,10 @@ const usesText = (app: App) => app.uses.map((u) => USES[u] ?? u).join(', ')
             <div class="app-title">
               <span class="app-name-row">
                 <a :href="app.url" target="_blank" rel="noopener noreferrer" class="app-name">{{ app.name }}</a>
-                <span v-if="app.official" class="app-badge">Oficial</span>
+                <span v-if="app.official" class="app-badge">{{ m.official }}</span>
               </span>
               <span class="app-author">
-                por
+                {{ m.by }}
                 <a v-if="app.authorUrl" :href="app.authorUrl" target="_blank" rel="noopener noreferrer">{{ app.author }}</a>
                 <template v-else>{{ app.author }}</template>
               </span>
@@ -142,8 +136,8 @@ const usesText = (app: App) => app.uses.map((u) => USES[u] ?? u).join(', ')
                 </svg>
               </template>
             </span>
-            <span v-if="app.uses.length" class="app-uses">Usa {{ usesText(app) }}</span>
-            <a v-if="app.repo" :href="app.repo" target="_blank" rel="noopener noreferrer" class="app-repo">Código</a>
+            <span v-if="app.uses.length" class="app-uses">{{ m.usesLabel }} {{ usesText(app) }}</span>
+            <a v-if="app.repo" :href="app.repo" target="_blank" rel="noopener noreferrer" class="app-repo">{{ m.code }}</a>
           </footer>
         </article>
       </div>
@@ -151,8 +145,8 @@ const usesText = (app: App) => app.uses.map((u) => USES[u] ?? u).join(', ')
   </template>
 
   <div v-else class="apps-empty">
-    <p class="apps-empty-title">Todavía no hay apps en la lista</p>
-    <p>¿Has hecho algo con la API? La tuya puede ser la primera: <a href="#anade-tu-app">añádela</a>.</p>
+    <p class="apps-empty-title">{{ m.emptyTitle }}</p>
+    <p>{{ m.emptyBefore }} <a href="#anade-tu-app">{{ m.emptyLink }}</a>.</p>
   </div>
 </template>
 
