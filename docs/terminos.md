@@ -7,7 +7,7 @@ description: Condiciones para usar la API pública de KanpaiWiki
 
 _Última actualización: 12 de diciembre de 2026_
 
-Estos términos regulan el uso de la API pública de KanpaiWiki (`https://api.kanpaiwiki.com/api/public/…`) y de los datos que devuelve. Se suman a los [Términos y Condiciones de Uso](https://kanpaiwiki.com/legal/terminos) y a la [Política de Privacidad](https://kanpaiwiki.com/legal/privacidad) de KanpaiWiki.
+Estos términos regulan el uso de la API pública de KanpaiWiki (`https://api.kanpaiwiki.com/api/public/…`) y de los datos que devuelve. Se suman a los [Términos y Condiciones de Uso](https://kanpaiwiki.com/legal/terms) y a la [Política de Privacidad](https://kanpaiwiki.com/legal/privacy) de KanpaiWiki.
 
 Al hacer peticiones a la API o registrar una app, aceptas estos términos. Si no estás de acuerdo, no uses la API.
 
@@ -56,7 +56,7 @@ Las listas, los favoritos y el perfil de cada usuario son suyos. Si tu app acced
 
 ## 7. Contenido de terceros
 
-Los títulos, imágenes y demás información de las obras pertenecen a sus respectivos autores, estudios y editoriales, como se indica en los [Términos y Condiciones](https://kanpaiwiki.com/legal/terminos) de KanpaiWiki. Usar ese material en tu app es tu responsabilidad.
+Los títulos, imágenes y demás información de las obras pertenecen a sus respectivos autores, estudios y editoriales, como se indica en los [Términos y Condiciones](https://kanpaiwiki.com/legal/terms) de KanpaiWiki. Usar ese material en tu app es tu responsabilidad.
 
 Puedes enlazar las imágenes con las URL que devuelve la API o guardarlas en caché para tu app, pero no copiarlas en bloque.
 
