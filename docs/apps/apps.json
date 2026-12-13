@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "name": "Cytlex",
+    "description": "Lector de manga/manhwa/manhua.",
+    "url": "https://cytlex.dev/",
+    "category": "web",
+    "platforms": ["web"],
+    "uses": ["favorites", "lists"],
+    "author": "fobichin_5570",
+    "authorUrl": "https://kanpaiwiki.com/user/fobichin_5570",
+    "repo": "https://github.com/fobicho/Cytlex",
+  }
+]
