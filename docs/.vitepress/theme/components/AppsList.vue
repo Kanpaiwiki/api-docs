@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import {
   siAndroid, siDiscord, siFirefoxbrowser, siGooglechrome, siIos, siLinux, siMacos, siTelegram,
@@ -55,22 +55,53 @@ const PLATFORMS: Record<string, { title: string, path: string }> = {
 }
 
 const byName = (a: App, b: App) => a.name.localeCompare(b.name, 'es')
-const all = apps as App[]
+
+/**
+ * La lista se compila con la web, pero al abrir la página se pide la de la
+ * rama main en GitHub: así una app aceptada sale sin redesplegar (GitHub
+ * cachea raw unos 5 min). Si falla o no es válida, se queda la compilada.
+ */
+const REMOTE = 'https://raw.githubusercontent.com/Kanpaiwiki/api-docs/main/docs'
+const all = ref<App[]>(apps as App[])
+const remote = ref(false)
+
+const isApp = (a: unknown): a is App => {
+  const x = a as Partial<App> | null
+  return !!x && typeof x.name === 'string' && typeof x.url === 'string' && typeof x.category === 'string'
+    && Array.isArray(x.platforms) && Array.isArray(x.uses)
+}
+
+onMounted(async () => {
+  try {
+    const res = await fetch(`${REMOTE}/apps/apps.json`, { cache: 'no-cache' })
+    if (!res.ok) return
+    const data: unknown = await res.json()
+    if (!Array.isArray(data)) return
+    all.value = data.filter(isApp)
+    remote.value = true
+  } catch {
+    // sin red o JSON roto: se queda la lista compilada
+  }
+})
 
 /** Oficiales arriba; luego las de la comunidad por categoría, sin secciones vacías */
 const groups = computed(() => [
-  { key: 'official', title: 'Oficiales', official: true, apps: all.filter((a) => a.official).sort(byName) },
+  { key: 'official', title: 'Oficiales', official: true, apps: all.value.filter((a) => a.official).sort(byName) },
   ...SECTIONS.map((s) => ({
     key: s.key,
     title: s.title,
     official: false,
-    apps: all.filter((a) => !a.official && a.category === s.key).sort(byName),
+    apps: all.value.filter((a) => !a.official && a.category === s.key).sort(byName),
   })),
 ].filter((g) => g.apps.length > 0))
 
 const firstCommunity = computed(() => groups.value.find((g) => !g.official)?.key)
 
-const iconSrc = (app: App) => app.icon ? withBase(`/apps/${app.icon}`) : null
+/** Con la lista de GitHub, el icono también: puede no estar aún en la imagen */
+const iconSrc = (app: App) => {
+  if (!app.icon) return null
+  return remote.value ? `${REMOTE}/public/apps/${encodeURIComponent(app.icon)}` : withBase(`/apps/${app.icon}`)
+}
 const usesText = (app: App) => app.uses.map((u) => USES[u] ?? u).join(', ')
 </script>
 
