@@ -7,7 +7,8 @@ Cambios de la API pública, del más reciente al más antiguo.
 **Textos de las respuestas en inglés.**
 
 - El `message` de los errores, incluidos los de `fields`, va en inglés. El `code` no cambia: es lo que tu app debe comparar.
-- El `message` de las notificaciones (`/me/notifications`) también va en inglés. Para mostrarlas en otro idioma, monta la frase a partir de `kind` y del resto de campos. Los nombres de obras, hilos e insignias y el texto de los avisos van tal cual.
+- El `message` de las notificaciones (`/me/notifications`) también va en inglés. Para mostrarlas en otro idioma, monta la frase a partir de `kind` y del resto de campos. Los nombres de obras e hilos y el texto de los avisos van tal cual.
+- Los nombres de las insignias van en inglés, salvo las de franquicia y autor, que llevan el nombre propio. En `premiere_announced`, la fecha también va en inglés: «Frieren will premiere in Autumn 2027.».
 
 **Notificaciones y calendario propio.**
 
