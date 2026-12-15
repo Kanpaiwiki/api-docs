@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.2",
   "info": {
-    "title": "KanpaiWiki — API pública",
+    "title": "KanpaiWiki — Public API",
     "version": "v1",
-    "description": "API pública de KanpaiWiki. Sin token se puede leer el contenido público (límite por IP). Con `X-Client-Id` o un token de app los límites van por cliente, y con un token OAuth2 de usuario (authorization code + PKCE, `POST /oauth/token`) se accede a sus datos según los permisos concedidos."
+    "description": "The KanpaiWiki public API. Public content can be read without a token (limited per IP). With `X-Client-Id` or an app token, limits are per client, and with a user OAuth2 token (authorization code + PKCE, `POST /oauth/token`) you can access their data within the permissions granted."
   },
   "servers": [
     {
@@ -12,46 +12,46 @@
   ],
   "tags": [
     {
-      "name": "Estado",
-      "description": "Comprueba cómo se ha identificado la petición y con qué permisos."
+      "name": "Status",
+      "description": "Check how the request has been identified and with which permissions."
     },
     {
-      "name": "Obras",
-      "description": "Anime, manga, series y películas: búsqueda, fichas y emparejado por id de AniList o MyAnimeList."
+      "name": "Works",
+      "description": "Anime, manga, series and movies: search, single items and matching by AniList or MyAnimeList id."
     },
     {
-      "name": "Personajes",
-      "description": "Búsqueda y fichas de personajes."
+      "name": "Characters",
+      "description": "Search and single items for characters."
     },
     {
-      "name": "Personas",
-      "description": "Búsqueda y fichas de personas: actores de voz y staff."
+      "name": "People",
+      "description": "Search and single items for people: voice actors and staff."
     },
     {
-      "name": "Compañías",
-      "description": "Estudios, editoriales y licenciantes."
+      "name": "Companies",
+      "description": "Studios, publishers and licensors."
     },
     {
-      "name": "Calendario",
-      "description": "Próximas emisiones de episodios."
+      "name": "Schedule",
+      "description": "Upcoming episode airings."
     },
     {
-      "name": "Usuarios",
-      "description": "Perfiles y listas públicas."
+      "name": "Users",
+      "description": "Public profiles and lists."
     },
     {
-      "name": "Mi cuenta",
-      "description": "Datos del usuario del token: perfil, lista y favoritos. Necesitan token OAuth2 de usuario con el permiso indicado."
+      "name": "My account",
+      "description": "Data of the token’s user: profile, list, favourites and notifications. They need a user OAuth2 token with the stated permission."
     }
   ],
   "paths": {
     "/": {
       "get": {
         "operationId": "status",
-        "description": "Sirve para comprobar un token o un `X-Client-Id`: devuelve cómo se ha\nidentificado la petición (`anonymous`, `client` o `user`) y con qué\npermisos. Los límites de frecuencia van en las cabeceras `X-RateLimit-*`.",
-        "summary": "Estado de la API y de la autenticación",
+        "description": "Use it to check a token or an `X-Client-Id`: it returns how the request\nhas been identified (`anonymous`, `client` or `user`) and with which\npermissions. Rate limits come in the `X-RateLimit-*` headers.",
+        "summary": "API and authentication status",
         "tags": [
-          "Estado"
+          "Status"
         ],
         "responses": {
           "200": {
@@ -271,10 +271,10 @@
     "/media": {
       "get": {
         "operationId": "media-index",
-        "description": "Con `search` ordena por relevancia (y `sort` desempata); sin él, por\n`sort` (por defecto `popularity`). Filtros por los valores de los\ndiccionarios (`type=ANIME`, `genre=ACTION,DRAMA`…). El contenido adulto\nsolo aparece con un token de usuario que lo tenga activado.",
-        "summary": "Buscar o listar obras",
+        "description": "With `search` it sorts by relevance (and `sort` breaks ties); without\nit, by `sort` (`popularity` by default). Filter by dictionary values\n(`type=ANIME`, `genre=ACTION,DRAMA`…). Adult content only appears with\nthe token of a user who has it turned on.",
+        "summary": "Search or list works",
         "tags": [
-          "Obras"
+          "Works"
         ],
         "parameters": [
           {
@@ -359,7 +359,7 @@
           {
             "name": "genre",
             "in": "query",
-            "description": "Géneros separados por comas; la obra debe tenerlos todos.",
+            "description": "Comma-separated genres; the work must have all of them.",
             "schema": {
               "type": [
                 "string",
@@ -371,7 +371,7 @@
           {
             "name": "country",
             "in": "query",
-            "description": "Código ISO de dos letras (`JP`, `KR`…).",
+            "description": "Two-letter ISO code (`JP`, `KR`…).",
             "schema": {
               "type": [
                 "string",
@@ -415,7 +415,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -490,16 +490,16 @@
     "/media/lookup": {
       "get": {
         "operationId": "media-lookup",
-        "description": "Para emparejar la biblioteca de otra app: hasta 50 ids por petición.\nCon `mal_id` hay que indicar `type` (en MAL, anime y manga comparten\nnúmeros). `meta.not_found` lista los ids sin obra en KanpaiWiki.",
-        "summary": "Buscar obras por id de AniList o MyAnimeList",
+        "description": "To match another app’s library: up to 50 ids per request. With\n`mal_id` you must give `type` (on MAL, anime and manga share numbers).\n`meta.not_found` lists the ids with no work on KanpaiWiki.",
+        "summary": "Look up works by AniList or MyAnimeList id",
         "tags": [
-          "Obras"
+          "Works"
         ],
         "parameters": [
           {
             "name": "anilist_id",
             "in": "query",
-            "description": "Ids de AniList separados por comas (máx. 50).",
+            "description": "Comma-separated AniList ids (max. 50).",
             "schema": {
               "type": "string",
               "pattern": "^\\d+(,\\d+){0,49}$"
@@ -508,7 +508,7 @@
           {
             "name": "mal_id",
             "in": "query",
-            "description": "Ids de MyAnimeList separados por comas (máx. 50).",
+            "description": "Comma-separated MyAnimeList ids (max. 50).",
             "schema": {
               "type": "string",
               "pattern": "^\\d+(,\\d+){0,49}$"
@@ -594,10 +594,10 @@
     "/media/{id}": {
       "get": {
         "operationId": "media-show",
-        "description": "`include` (separado por comas): `synonyms`, `studios`, `characters`,\n`staff`, `relations`, `external_links`. Personajes y staff, los 25\nprimeros.",
-        "summary": "Ficha de una obra",
+        "description": "`include` (comma-separated): `synonyms`, `studios`, `characters`,\n`staff`, `relations`, `external_links`. Characters and staff: the\nfirst 25.",
+        "summary": "Get a work",
         "tags": [
-          "Obras"
+          "Works"
         ],
         "parameters": [
           {
@@ -611,7 +611,7 @@
           {
             "name": "include",
             "in": "query",
-            "description": "Separado por comas: `synonyms`, `studios`, `characters`, `staff`, `relations`, `external_links`.",
+            "description": "Comma-separated: `synonyms`, `studios`, `characters`, `staff`, `relations`, `external_links`.",
             "schema": {
               "type": [
                 "string",
@@ -656,10 +656,10 @@
     "/characters": {
       "get": {
         "operationId": "characters-index",
-        "description": "Con `search`, por relevancia; sin él, por `sort` (`favorites` por defecto).",
-        "summary": "Buscar o listar personajes",
+        "description": "With `search`, by relevance; without it, by `sort` (`favorites` by default).",
+        "summary": "Search or list characters",
         "tags": [
-          "Personajes"
+          "Characters"
         ],
         "parameters": [
           {
@@ -692,7 +692,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -767,10 +767,10 @@
     "/characters/{id}": {
       "get": {
         "operationId": "characters-show",
-        "description": "`include=media`: obras en las que aparece (hasta 50), con su papel.",
-        "summary": "Ficha de un personaje",
+        "description": "`include=media`: works they appear in (up to 50), with their role.",
+        "summary": "Get a character",
         "tags": [
-          "Personajes"
+          "Characters"
         ],
         "parameters": [
           {
@@ -784,7 +784,7 @@
           {
             "name": "include",
             "in": "query",
-            "description": "`media`: obras en las que aparece.",
+            "description": "`media`: works they appear in.",
             "schema": {
               "type": [
                 "string",
@@ -829,10 +829,10 @@
     "/people": {
       "get": {
         "operationId": "people-index",
-        "description": "Con `search`, por relevancia; sin él, por `sort` (`favorites` por defecto).",
-        "summary": "Buscar o listar personas",
+        "description": "With `search`, by relevance; without it, by `sort` (`favorites` by default).",
+        "summary": "Search or list people",
         "tags": [
-          "Personas"
+          "People"
         ],
         "parameters": [
           {
@@ -865,7 +865,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -940,10 +940,10 @@
     "/people/{id}": {
       "get": {
         "operationId": "people-show",
-        "description": "`include` (separado por comas): `characters` (papeles de voz, con el\npersonaje y la obra) y `staff` (créditos de staff). Hasta 50 de cada.",
-        "summary": "Ficha de una persona",
+        "description": "`include` (comma-separated): `characters` (voice roles, with the\ncharacter and the work) and `staff` (staff credits). Up to 50 of each.",
+        "summary": "Get a person",
         "tags": [
-          "Personas"
+          "People"
         ],
         "parameters": [
           {
@@ -957,7 +957,7 @@
           {
             "name": "include",
             "in": "query",
-            "description": "Separado por comas: `characters`, `staff`.",
+            "description": "Comma-separated: `characters`, `staff`.",
             "schema": {
               "type": [
                 "string",
@@ -1002,10 +1002,10 @@
     "/companies": {
       "get": {
         "operationId": "companies-index",
-        "description": "Con `search`, por relevancia; sin él, por `sort` (`favorites` por\ndefecto). `type`: `STUDIO`, `PUBLISHER`, `LICENSOR`…",
-        "summary": "Buscar o listar compañías",
+        "description": "With `search`, by relevance; without it, by `sort` (`favorites` by\ndefault). `type`: `STUDIO`, `PUBLISHER`, `LICENSOR`…",
+        "summary": "Search or list companies",
         "tags": [
-          "Compañías"
+          "Companies"
         ],
         "parameters": [
           {
@@ -1049,7 +1049,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -1124,10 +1124,10 @@
     "/companies/{id}": {
       "get": {
         "operationId": "companies-show",
-        "description": "`include=media`: hasta 50 obras como estudio (`STUDIO`), editorial\n(`PUBLISHER`) o licencia (`LICENSOR`), las más populares primero.",
-        "summary": "Ficha de una compañía",
+        "description": "`include=media`: up to 50 works as studio (`STUDIO`), publisher\n(`PUBLISHER`) or licensor (`LICENSOR`), most popular first.",
+        "summary": "Get a company",
         "tags": [
-          "Compañías"
+          "Companies"
         ],
         "parameters": [
           {
@@ -1141,7 +1141,7 @@
           {
             "name": "include",
             "in": "query",
-            "description": "`media`: obras como estudio, editorial o licencia.",
+            "description": "`media`: works as studio, publisher or licensor.",
             "schema": {
               "type": [
                 "string",
@@ -1186,10 +1186,10 @@
     "/schedule": {
       "get": {
         "operationId": "schedule",
-        "description": "Episodios que se emiten entre `from` y `to` (fechas o instantes ISO\n8601; sin zona, UTC). Por defecto, desde ahora hasta 7 días después;\ncomo mucho 14 días por petición. Orden cronológico.",
-        "summary": "Calendario de emisión",
+        "description": "Episodes airing between `from` and `to` (ISO 8601 dates or points in\ntime; with no time zone, UTC). By default, from now to 7 days ahead; at\nmost 14 days per request. In chronological order.",
+        "summary": "Airing schedule",
         "tags": [
-          "Calendario"
+          "Schedule"
         ],
         "parameters": [
           {
@@ -1217,7 +1217,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -1292,10 +1292,10 @@
     "/me/schedule": {
       "get": {
         "operationId": "me-schedule",
-        "description": "Como el calendario general, pero solo con las obras de la lista del\nusuario del token. Por defecto, las que está viendo (`WATCHING`) o\nrepitiendo (`REPEATING`); `status` admite varios estados separados por\ncomas (p. ej. `WATCHING,PLANNING`). Permiso: `lists:read`.",
-        "summary": "Mi calendario",
+        "description": "Like the general schedule, but only with the works on the token user’s\nlist. By default, the ones they are watching (`WATCHING`) or repeating\n(`REPEATING`); `status` accepts several comma-separated statuses (e.g.\n`WATCHING,PLANNING`). Permission: `lists:read`.",
+        "summary": "My schedule",
         "tags": [
-          "Calendario"
+          "Schedule"
         ],
         "parameters": [
           {
@@ -1323,7 +1323,7 @@
           {
             "name": "status",
             "in": "query",
-            "description": "Estados de la lista, separados por comas. Por defecto `WATCHING,REPEATING`.",
+            "description": "Comma-separated list statuses. `WATCHING,REPEATING` by default.",
             "schema": {
               "type": [
                 "string",
@@ -1335,7 +1335,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -1412,10 +1412,10 @@
     "/users/{username}": {
       "get": {
         "operationId": "users-show",
-        "description": "404 si no existe, está suspendido o anonimizado, o hay un bloqueo\nentre él y el usuario del token; 403 `private_profile` si su perfil\nes privado.",
-        "summary": "Perfil público de un usuario",
+        "description": "404 if they don’t exist, are suspended or anonymised, or there is a\nblock between them and the token’s user; 403 `private_profile` if their\nprofile is private.",
+        "summary": "Get a user’s public profile",
         "tags": [
-          "Usuarios"
+          "Users"
         ],
         "parameters": [
           {
@@ -1459,10 +1459,10 @@
     "/users/{username}/list": {
       "get": {
         "operationId": "users-list",
-        "description": "Entradas de un tipo (`type`, obligatorio), sin las privadas ni las\nnotas. Orden: `updated` (última modificación, por defecto), `score` o\n`title`.",
-        "summary": "Lista pública de un usuario",
+        "description": "Entries of one type (`type`, required), without private entries or\nnotes. Sort: `updated` (last change, the default), `score` or\n`title`.",
+        "summary": "Get a user’s public list",
         "tags": [
-          "Usuarios"
+          "Users"
         ],
         "parameters": [
           {
@@ -1525,7 +1525,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -1600,10 +1600,10 @@
     "/me": {
       "get": {
         "operationId": "me-show",
-        "description": "Mismo formato que el perfil público. Nunca incluye el email.\nPermiso: `profile:read`.",
-        "summary": "Usuario del token",
+        "description": "Same format as the public profile. It never includes the email.\nPermission: `profile:read`.",
+        "summary": "The token’s user",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "responses": {
           "200": {
@@ -1636,10 +1636,10 @@
     "/me/list": {
       "get": {
         "operationId": "me-list-index",
-        "description": "Todas las entradas, también las privadas, con notas. Sin `type` salen\ntodos los tipos. Orden: última modificación primero.\n\n**Sincronizar**: con `updated_since` salen solo las modificadas después\nde esa fecha, de la más antigua a la más reciente, y el cursor no se\nsalta ni repite entradas aunque cambien mientras paginas. Guarda el\n`updated_at` de la última entrada para la siguiente vez. Las entradas\nborradas no aparecen: haz una sincronización completa de vez en cuando.\n\nPermiso: `lists:read`.",
-        "summary": "Mi lista",
+        "description": "Every entry, private ones included, with notes. Without `type`, all\ntypes are returned. Sort: most recently changed first.\n\n**Syncing**: with `updated_since`, only entries changed after that date\nare returned, from oldest to newest, and the cursor doesn’t skip or\nrepeat entries even if they change while you paginate. Store the\n`updated_at` of the last entry for next time. Deleted entries don’t\nshow up: do a full sync every so often.\n\nPermission: `lists:read`.",
+        "summary": "My list",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
@@ -1672,7 +1672,7 @@
           {
             "name": "updated_since",
             "in": "query",
-            "description": "Fecha y hora ISO 8601 (p. ej. `2026-12-01T00:00:00Z`).",
+            "description": "ISO 8601 date and time (e.g. `2026-12-01T00:00:00Z`).",
             "schema": {
               "type": [
                 "string",
@@ -1684,7 +1684,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -1761,10 +1761,10 @@
     "/me/list/{mediaId}": {
       "get": {
         "operationId": "me-list-show",
-        "description": "404 `not_in_list` si la obra no está en la lista. Permiso: `lists:read`.",
-        "summary": "Una entrada de mi lista",
+        "description": "404 `not_in_list` if the work isn’t on the list. Permission: `lists:read`.",
+        "summary": "An entry on my list",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
@@ -1808,10 +1808,10 @@
       },
       "put": {
         "operationId": "me-list-replace",
-        "description": "Guarda la entrada tal cual: los campos que no se envían vuelven a su\nvalor por defecto (sin puntuar, progreso 0, sin fechas…). `status` es\nobligatorio. Para cambiar solo algún campo, usa PATCH.\nPermiso: `lists:write`.",
-        "summary": "Añadir o reemplazar una entrada",
+        "description": "Saves the entry as sent: fields that aren’t sent go back to their\ndefault (unscored, progress 0, no dates…). `status` is required. To\nchange only some fields, use PATCH.\nPermission: `lists:write`.",
+        "summary": "Add or replace an entry",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
@@ -1846,7 +1846,7 @@
                       "integer",
                       "null"
                     ],
-                    "description": "1–100, o null para quitar la puntuación.",
+                    "description": "1–100, or null to remove the score.",
                     "minimum": 1,
                     "maximum": 100
                   },
@@ -1864,7 +1864,7 @@
                       "null"
                     ],
                     "format": "date",
-                    "description": "`YYYY-MM-DD` o null."
+                    "description": "`YYYY-MM-DD` or null."
                   },
                   "finished_at": {
                     "type": [
@@ -1872,7 +1872,7 @@
                       "null"
                     ],
                     "format": "date",
-                    "description": "`YYYY-MM-DD` o null."
+                    "description": "`YYYY-MM-DD` or null."
                   },
                   "repeat_count": {
                     "type": "integer",
@@ -1931,10 +1931,10 @@
       },
       "patch": {
         "operationId": "me-list-update",
-        "description": "Solo cambian los campos enviados. Si la obra no está en la lista, hace\nfalta `status` para añadirla (si no, 404 `not_in_list`).\n\nIgual que en la web: si solo envías `progress`, se pone la fecha de\ninicio al empezar y pasa a COMPLETED al llegar al total; si solo\nenvías `status: COMPLETED`, se completan la fecha de fin y el progreso.\nPermiso: `lists:write`.",
-        "summary": "Cambiar una entrada",
+        "description": "Only the fields sent change. If the work isn’t on the list, `status` is\nneeded to add it (otherwise, 404 `not_in_list`).\n\nSame as on the website: if you only send `progress`, the start date is\nset when it starts and it changes to COMPLETED on reaching the total; if\nyou only send `status: COMPLETED`, the end date and progress are filled in.\nPermission: `lists:write`.",
+        "summary": "Update an entry",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
@@ -1968,7 +1968,7 @@
                       "integer",
                       "null"
                     ],
-                    "description": "1–100, o null para quitar la puntuación.",
+                    "description": "1–100, or null to remove the score.",
                     "minimum": 1,
                     "maximum": 100
                   },
@@ -1986,7 +1986,7 @@
                       "null"
                     ],
                     "format": "date",
-                    "description": "`YYYY-MM-DD` o null."
+                    "description": "`YYYY-MM-DD` or null."
                   },
                   "finished_at": {
                     "type": [
@@ -1994,7 +1994,7 @@
                       "null"
                     ],
                     "format": "date",
-                    "description": "`YYYY-MM-DD` o null."
+                    "description": "`YYYY-MM-DD` or null."
                   },
                   "repeat_count": {
                     "type": "integer",
@@ -2050,10 +2050,10 @@
       },
       "delete": {
         "operationId": "me-list-destroy",
-        "description": "Responde 204 también si la obra ya no estaba. Permiso: `lists:write`.",
-        "summary": "Quitar de mi lista",
+        "description": "Responds 204 even if the work was no longer there. Permission: `lists:write`.",
+        "summary": "Remove from my list",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
@@ -2081,10 +2081,10 @@
     "/me/favorites": {
       "get": {
         "operationId": "me-favorites-index",
-        "description": "De un tipo (`type`, obligatorio), el último añadido primero.\nPermiso: `favorites:read`.",
-        "summary": "Mis favoritos",
+        "description": "Of one type (`type`, required), most recently added first.\nPermission: `favorites:read`.",
+        "summary": "My favourites",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
@@ -2098,7 +2098,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -2188,10 +2188,10 @@
     "/me/favorites/{type}/{id}": {
       "put": {
         "operationId": "me-favorites-store",
-        "description": "`type`: `media`, `character`, `person` o `company`. Responde 204 también\nsi ya estaba. Permiso: `favorites:write`.",
-        "summary": "Añadir a favoritos",
+        "description": "`type`: `media`, `character`, `person` or `company`. Responds 204 even\nif it was already there. Permission: `favorites:write`.",
+        "summary": "Add to favourites",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
@@ -2228,10 +2228,10 @@
       },
       "delete": {
         "operationId": "me-favorites-destroy",
-        "description": "Responde 204 también si no estaba. Permiso: `favorites:write`.",
-        "summary": "Quitar de favoritos",
+        "description": "Responds 204 even if it wasn’t there. Permission: `favorites:write`.",
+        "summary": "Remove from favourites",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
@@ -2270,16 +2270,16 @@
     "/me/notifications": {
       "get": {
         "operationId": "me-notifications-index",
-        "description": "De la más reciente a la más antigua. Con `unread=true`, solo las no\nleídas. Permiso: `notifications:read`.",
-        "summary": "Mis notificaciones",
+        "description": "Newest first. With `unread=true`, only unread ones.\nPermission: `notifications:read`.",
+        "summary": "My notifications",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
             "name": "unread",
             "in": "query",
-            "description": "`true` para ver solo las no leídas.",
+            "description": "`true` to see only unread ones.",
             "schema": {
               "type": [
                 "string",
@@ -2297,7 +2297,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaco: el `next_cursor` de la página anterior.",
+            "description": "Opaque: the previous page’s `next_cursor`.",
             "schema": {
               "type": [
                 "string",
@@ -2374,10 +2374,10 @@
     "/me/notifications/unread-count": {
       "get": {
         "operationId": "me-notifications-unread-count",
-        "description": "Para el contador de un icono o para avisar de notificaciones nuevas.\nSi lo consultas periódicamente, hazlo como mucho una vez por minuto.\nPermiso: `notifications:read`.",
-        "summary": "Número de no leídas",
+        "description": "For an icon’s counter or to flag new notifications. If you poll it,\ndo so at most once a minute.\nPermission: `notifications:read`.",
+        "summary": "Unread count",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "responses": {
           "200": {
@@ -2418,10 +2418,10 @@
     "/me/notifications/read-all": {
       "post": {
         "operationId": "me-notifications-read-all",
-        "description": "Permiso: `notifications:write`.",
-        "summary": "Marcar todas como leídas",
+        "description": "Permission: `notifications:write`.",
+        "summary": "Mark all as read",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "responses": {
           "200": {
@@ -2462,10 +2462,10 @@
     "/me/notifications/{id}/read": {
       "post": {
         "operationId": "me-notifications-read",
-        "description": "Devuelve la notificación ya leída. También se marca en la web y en el\nresto de apps del usuario. Permiso: `notifications:write`.",
-        "summary": "Marcar como leída",
+        "description": "Returns the notification, now read. It is also marked as read on the\nwebsite and in the user’s other apps. Permission: `notifications:write`.",
+        "summary": "Mark as read",
         "tags": [
-          "Mi cuenta"
+          "My account"
         ],
         "parameters": [
           {
@@ -2513,7 +2513,7 @@
     "securitySchemes": {
       "bearer": {
         "type": "http",
-        "description": "Token OAuth2 de Passport (`POST /oauth/token`)",
+        "description": "OAuth2 token (`POST /oauth/token`)",
         "scheme": "bearer"
       }
     },
@@ -2635,7 +2635,7 @@
           },
           "media": {
             "type": "array",
-            "description": "Con `include=media`: hasta 50 obras, con el papel del personaje.",
+            "description": "With `include=media`: up to 50 works, with the character’s role.",
             "items": {
               "type": "object",
               "properties": {
@@ -2781,7 +2781,7 @@
           },
           "media": {
             "type": "array",
-            "description": "Con `include=media`: hasta 50 obras como estudio (`STUDIO`),\neditorial (`PUBLISHER`) o licencia (`LICENSOR`).",
+            "description": "With `include=media`: up to 50 works as studio (`STUDIO`),\npublisher (`PUBLISHER`) or licensor (`LICENSOR`).",
             "items": {
               "type": "object",
               "properties": {
@@ -2925,7 +2925,7 @@
           },
           "synonyms": {
             "type": "array",
-            "description": "Con `include=synonyms`.",
+            "description": "With `include=synonyms`.",
             "items": {
               "type": "string"
             }
@@ -3148,14 +3148,14 @@
           },
           "studios": {
             "type": "array",
-            "description": "Con `include=studios`.",
+            "description": "With `include=studios`.",
             "items": {
               "$ref": "#/components/schemas/CompanyResource"
             }
           },
           "characters": {
             "type": "array",
-            "description": "Con `include=characters`: los 25 primeros, con su actor de voz.",
+            "description": "With `include=characters`: the first 25, with their voice actor.",
             "items": {
               "type": "object",
               "properties": {
@@ -3185,7 +3185,7 @@
           },
           "staff": {
             "type": "array",
-            "description": "Con `include=staff`: los 25 primeros.",
+            "description": "With `include=staff`: the first 25.",
             "items": {
               "type": "object",
               "properties": {
@@ -3214,7 +3214,7 @@
           },
           "relations": {
             "type": "array",
-            "description": "Con `include=relations`.",
+            "description": "With `include=relations`.",
             "items": {
               "type": "object",
               "properties": {
@@ -3233,7 +3233,7 @@
           },
           "external_links": {
             "type": "array",
-            "description": "Con `include=external_links`.",
+            "description": "With `include=external_links`.",
             "items": {
               "type": "object",
               "properties": {
@@ -3298,32 +3298,32 @@
           },
           "kind": {
             "type": "string",
-            "description": "Tipo de aviso: `new_follower`, `new_episode`, `activity_liked`… Pueden\naparecer tipos nuevos: muestra `message` si no conoces el tipo."
+            "description": "Kind of notification: `new_follower`, `new_episode`, `activity_liked`… New\nkinds may appear: show `message` if you don’t know the kind."
           },
           "message": {
             "type": "string",
-            "description": "Frase lista para mostrar, en inglés. Para mostrarla en otro idioma,\nmóntala tú a partir de `kind` y del resto de campos."
+            "description": "Ready-to-show sentence, in English. To show it in another language,\nbuild it yourself from `kind` and the other fields."
           },
           "url": {
             "type": [
               "string",
               "null"
             ],
-            "description": "Adónde lleva en la web, o null."
+            "description": "Where it leads on the website, or null."
           },
           "image": {
             "type": [
               "string",
               "null"
             ],
-            "description": "Portada de la obra o avatar de quien la genera, si hay."
+            "description": "The work’s cover or the avatar of whoever triggered it, if any."
           },
           "actor": {
             "type": [
               "object",
               "null"
             ],
-            "description": "Usuario que la genera (te sigue, comenta…), o null.",
+            "description": "User who triggered it (followed you, commented…), or null.",
             "properties": {
               "id": {
                 "type": "string"
@@ -3349,7 +3349,7 @@
               "integer",
               "null"
             ],
-            "description": "Obra relacionada (estrenos, episodios, tráileres), o null."
+            "description": "Related work (premieres, episodes, trailers), or null."
           },
           "read": {
             "type": "boolean"
@@ -3389,14 +3389,14 @@
           },
           "status": {
             "type": "string",
-            "description": "WATCHING, COMPLETED, PLANNING, DROPPED, PAUSED o REPEATING."
+            "description": "WATCHING, COMPLETED, PLANNING, DROPPED, PAUSED or REPEATING."
           },
           "score": {
             "type": [
               "integer",
               "null"
             ],
-            "description": "1–100, o null sin puntuar."
+            "description": "1–100, or null if unscored."
           },
           "progress": {
             "type": "integer"
@@ -3427,7 +3427,7 @@
           },
           "private": {
             "type": "boolean",
-            "description": "Solo la ve su dueño."
+            "description": "Only visible to its owner."
           },
           "updated_at": {
             "type": [
@@ -3564,7 +3564,7 @@
           },
           "characters": {
             "type": "array",
-            "description": "Con `include=characters`: hasta 50 papeles de voz.",
+            "description": "With `include=characters`: up to 50 voice roles.",
             "items": {
               "type": "object",
               "properties": {
@@ -3587,7 +3587,7 @@
           },
           "staff": {
             "type": "array",
-            "description": "Con `include=staff`: hasta 50 créditos de staff.",
+            "description": "With `include=staff`: up to 50 staff credits.",
             "items": {
               "type": "object",
               "properties": {
@@ -3733,7 +3733,7 @@
                     },
                     "fields": {
                       "type": "object",
-                      "description": "Errores por campo.",
+                      "description": "Errors per field.",
                       "additionalProperties": {
                         "type": "array",
                         "items": {

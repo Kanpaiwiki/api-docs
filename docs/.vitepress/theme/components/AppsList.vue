@@ -146,7 +146,7 @@ const usesText = (app: App) => app.uses.map((u) => (m.value.uses as Record<strin
 
   <div v-else class="apps-empty">
     <p class="apps-empty-title">{{ m.emptyTitle }}</p>
-    <p>{{ m.emptyBefore }} <a href="#anade-tu-app">{{ m.emptyLink }}</a>.</p>
+    <p>{{ m.emptyBefore }} <a :href="m.emptyAnchor">{{ m.emptyLink }}</a>.</p>
   </div>
 </template>
 

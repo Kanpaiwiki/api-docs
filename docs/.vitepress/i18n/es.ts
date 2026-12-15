@@ -86,5 +86,7 @@ export default {
     emptyTitle: 'Todavía no hay apps en la lista',
     emptyBefore: '¿Has hecho algo con la API? La tuya puede ser la primera:',
     emptyLink: 'añádela',
+    // Ancla de la sección «Añade tu app» en esta misma página
+    emptyAnchor: '#anade-tu-app',
   },
 }

@@ -4,6 +4,10 @@ Cambios de la API pública, del más reciente al más antiguo.
 
 ## 2026-12
 
+**Documentación en inglés.**
+
+- Esta documentación está también en inglés, en `/en`. La referencia está escrita en inglés en los dos idiomas.
+
 **Textos de las respuestas en inglés.**
 
 - El `message` de los errores, incluidos los de `fields`, va en inglés. El `code` no cambia: es lo que tu app debe comparar.
