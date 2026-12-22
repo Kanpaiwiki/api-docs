@@ -4,6 +4,11 @@ Changes to the public API, newest first.
 
 ## 2026-12
 
+**Notifications in other languages.**
+
+- Each notification now has `details`, with the pieces of the sentence to build it in another language: the work's or notice's title, episode, thread, badge, vote, where you were mentioned and the premiere date in parts (`year`, `month`, `day`, `season`). Always the same keys; `null` when they don't apply to that `kind`.
+- `actor` also has `name`, the display name.
+
 **Documentation in English.**
 
 - These docs are now also available in English, at `/en`. The reference is written in English in both languages.

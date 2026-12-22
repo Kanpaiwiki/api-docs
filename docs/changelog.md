@@ -4,6 +4,11 @@ Cambios de la API pública, del más reciente al más antiguo.
 
 ## 2026-12
 
+**Notificaciones en otros idiomas.**
+
+- Cada notificación trae `details`, con las piezas de la frase para montarla en otro idioma: título de la obra o del aviso, episodio, hilo, insignia, voto, lugar de la mención y la fecha de estreno en partes (`year`, `month`, `day`, `season`). Siempre las mismas claves; `null` si no aplican a ese `kind`.
+- `actor` trae también `name`, el nombre que se muestra.
+
 **Documentación en inglés.**
 
 - Esta documentación está también en inglés, en `/en`. La referencia está escrita en inglés en los dos idiomas.

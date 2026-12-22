@@ -3302,7 +3302,7 @@
           },
           "message": {
             "type": "string",
-            "description": "Ready-to-show sentence, in English. To show it in another language,\nbuild it yourself from `kind` and the other fields."
+            "description": "Ready-to-show sentence, in English. To show it in another language,\nbuild it yourself from `kind`, `actor` and `details`."
           },
           "url": {
             "type": [
@@ -3331,6 +3331,10 @@
               "username": {
                 "type": "string"
               },
+              "name": {
+                "type": "string",
+                "description": "Display name (the username if they have none)."
+              },
               "avatar": {
                 "type": [
                   "string",
@@ -3341,7 +3345,144 @@
             "required": [
               "id",
               "username",
+              "name",
               "avatar"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "description": "What the sentence is made of, to build it in another language.\nAlways the same keys; null when they don't apply to this `kind`.",
+            "properties": {
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Work title (episodes, premieres, trailers) or the notice’s title (`announcement`, `maintenance`, `alert`, `info`)."
+              },
+              "episode": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "`new_episode`."
+              },
+              "thread_title": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Forum thread (`forum_*`, `user_mentioned`)."
+              },
+              "entity_title": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`suggestion_approved`: what the request was about; null if it no longer exists."
+              },
+              "action": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`suggestion_approved`: `CREATE` (request to add) or `UPDATE`/`DELETE`."
+              },
+              "vote": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`review_voted`: `like` or `dislike`."
+              },
+              "context": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`user_mentioned`: `forum_thread`, `forum_comment`, `activity` or `activity_comment`."
+              },
+              "premiere": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "`premiere_announced`: the date in parts, as precise as it’s known (season: `winter`, `spring`, `summer`, `fall`).",
+                "properties": {
+                  "year": {
+                    "type": "integer"
+                  },
+                  "month": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "day": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "season": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "year",
+                  "month",
+                  "day",
+                  "season"
+                ]
+              },
+              "badge": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "`badge_earned`: the badge name is in English, except franchise and author badges.",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "max_level": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "name",
+                  "level",
+                  "max_level"
+                ]
+              },
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "`wrapped_ready`."
+              }
+            },
+            "required": [
+              "title",
+              "episode",
+              "thread_title",
+              "entity_title",
+              "action",
+              "vote",
+              "context",
+              "premiere",
+              "badge",
+              "year"
             ]
           },
           "media_id": {
@@ -3374,6 +3515,7 @@
           "url",
           "image",
           "actor",
+          "details",
           "media_id",
           "read",
           "read_at",
