@@ -1,5 +1,6 @@
 {
   "name": "kanpaiwiki-api-docs",
+  "license": "CC-BY-4.0",
   "private": true,
   "type": "module",
   "description": "API Docs de KanpaiWiki: guías y referencia de la API pública",

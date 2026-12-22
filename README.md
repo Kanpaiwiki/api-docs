@@ -84,3 +84,7 @@ Descarga la especificación que genera la API (Scramble) desde `http://api.kanpa
 - `Dockerfile.prod`: compila la web y la sirve con `vitepress preview` en el puerto 4173.
 
 En los dos casos, el proxy de KanpaiWiki la publica en su dominio (`docs.kanpaiwiki.com`).
+
+## Licencia
+
+El contenido y el código de este repositorio están bajo [CC BY 4.0](LICENSE): se pueden copiar y adaptar citando a KanpaiWiki. Los nombres y el logo de KanpaiWiki no entran en la licencia.
