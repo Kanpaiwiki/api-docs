@@ -4,6 +4,10 @@ Changes to the public API, newest first.
 
 ## 2026-12
 
+**Votes on recommendations.**
+
+- New notification `kind`: `recommendation_voted`, when someone votes on one of the user’s recommendations. `details.vote` is `like` or `dislike` and `details.title` has both titles (“A ↔ B”).
+
 **Notifications in other languages.**
 
 - Each notification now has `details`, with the pieces of the sentence to build it in another language: the work's or notice's title, episode, thread, badge, vote, where you were mentioned and the premiere date in parts (`year`, `month`, `day`, `season`). Always the same keys; `null` when they don't apply to that `kind`.

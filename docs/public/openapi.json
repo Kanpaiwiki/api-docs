@@ -3358,7 +3358,7 @@
                   "string",
                   "null"
                 ],
-                "description": "Work title (episodes, premieres, trailers) or the notice’s title (`announcement`, `maintenance`, `alert`, `info`)."
+                "description": "Work title (episodes, premieres, trailers), both works joined by \" ↔ \" (`recommendation_voted`) or the notice’s title (`announcement`, `maintenance`, `alert`, `info`)."
               },
               "episode": {
                 "type": [
@@ -3393,7 +3393,7 @@
                   "string",
                   "null"
                 ],
-                "description": "`review_voted`: `like` or `dislike`."
+                "description": "`review_voted`, `recommendation_voted`: `like` or `dislike`."
               },
               "context": {
                 "type": [
@@ -3490,7 +3490,7 @@
               "integer",
               "null"
             ],
-            "description": "Related work (premieres, episodes, trailers), or null."
+            "description": "Related work (premieres, episodes, trailers; the first of the two in `recommendation_voted`), or null."
           },
           "read": {
             "type": "boolean"

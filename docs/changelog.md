@@ -4,6 +4,10 @@ Cambios de la API pública, del más reciente al más antiguo.
 
 ## 2026-12
 
+**Votos en recomendaciones.**
+
+- `kind` nuevo en las notificaciones: `recommendation_voted`, cuando alguien vota una recomendación del usuario. `details.vote` es `like` o `dislike` y `details.title` lleva los dos títulos («A ↔ B»).
+
 **Notificaciones en otros idiomas.**
 
 - Cada notificación trae `details`, con las piezas de la frase para montarla en otro idioma: título de la obra o del aviso, episodio, hilo, insignia, voto, lugar de la mención y la fecha de estreno en partes (`year`, `month`, `day`, `season`). Siempre las mismas claves; `null` si no aplican a ese `kind`.
