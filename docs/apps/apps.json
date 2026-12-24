@@ -1,5 +1,31 @@
 [
   {
+    "name": "Ochoko",
+    "description": "Tu lista en el navegador: suma episodios con +1, recibe tus avisos y busca desde cualquier web.",
+    "url": "https://chromewebstore.google.com/detail/bgpiolccjjdeebbbfmnnbdpicpanplii",
+    "category": "web",
+    "platforms": ["chrome"],
+    "uses": ["catalog", "lists"],
+    "author": "KanpaiWiki",
+    "authorUrl": "https://kanpaiwiki.com",
+    "repo": "https://github.com/Kanpaiwiki/ochoko",
+    "icon": "ochoko.png",
+    "official": true
+  },
+  {
+    "name": "Tokkuri",
+    "description": "Bot de Discord: busca fichas, mira qué se emite hoy y lleva tu lista sin salir del chat.",
+    "url": "https://discord.com/invite/9WjnB3fWXu",
+    "category": "bot",
+    "platforms": ["discord"],
+    "uses": ["catalog", "lists"],
+    "author": "KanpaiWiki",
+    "authorUrl": "https://kanpaiwiki.com",
+    "repo": "https://github.com/Kanpaiwiki/tokkuri",
+    "icon": "tokkuri.png",
+    "official": true
+  },
+  {
     "name": "Cytlex",
     "description": "Lector de manga/manhwa/manhua.",
     "url": "https://cytlex.dev/",
