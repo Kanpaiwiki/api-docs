@@ -3358,7 +3358,7 @@
                   "string",
                   "null"
                 ],
-                "description": "Work title (episodes, premieres, trailers), both works joined by \" ↔ \" (`recommendation_voted`) or the notice’s title (`announcement`, `maintenance`, `alert`, `info`)."
+                "description": "Work title (episodes, premieres, trailers), both works joined by \" ↔ \" (`recommendation_voted`) the event’s title (`event_started`, `event_proof_reviewed`) or the notice’s title (`announcement`, `maintenance`, `alert`, `info`)."
               },
               "episode": {
                 "type": [
