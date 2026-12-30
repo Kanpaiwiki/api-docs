@@ -30,8 +30,8 @@ curl "https://api.kanpaiwiki.com/api/public/v1/media?search=frieren&limit=1"
       "episodes": 28,
       "genres": ["ADVENTURE", "DRAMA", "FANTASY"],
       "cover": {
-        "medium": "https://media-api.kanpaiwiki.com/file/…",
-        "large": "https://media-api.kanpaiwiki.com/file/…"
+        "medium": "https://img.kanpaiwiki.com/file/…",
+        "large": "https://img.kanpaiwiki.com/file/…"
       },
       "external_ids": { "anilist": 154587, "mal": 52991 },
       "url": "https://kanpaiwiki.com/anime/350/sousou-no-frieren"

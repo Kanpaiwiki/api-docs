@@ -4,6 +4,10 @@ Changes to the public API, newest first.
 
 ## 2026-12
 
+**New address for images.**
+
+- Images move to `https://img.kanpaiwiki.com`. The previous addresses, on `media-api.kanpaiwiki.com`, redirect (`301`) to the new one. If your app only allows images from certain domains, add the new one.
+
 **Votes on recommendations.**
 
 - New notification `kind`: `recommendation_voted`, when someone votes on one of the user’s recommendations. `details.vote` is `like` or `dislike` and `details.title` has both titles (“A ↔ B”).
