@@ -62,7 +62,7 @@ Absolute URLs, ready to use:
 | Work | `cover` | `medium`, `large` |
 | Work | `banner` | Single URL |
 | Character, person, company | `image` | `medium` |
-| User | `avatar` | `medium` |
+| User | `avatar` | `medium`, plus `large` for those uploaded since late 2026 |
 | User | `banner` | Single URL |
 
 Any of them can be `null` if there’s no image.

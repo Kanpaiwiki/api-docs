@@ -7,6 +7,7 @@ Changes to the public API, newest first.
 **New address for images.**
 
 - Images move to `https://img.kanpaiwiki.com`. The previous addresses, on `media-api.kanpaiwiki.com`, redirect (`301`) to the new one. If your app only allows images from certain domains, add the new one.
+- New avatars also come with `large` (300 px). Earlier ones still have only `medium`.
 
 **Votes on recommendations.**
 

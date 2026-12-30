@@ -62,7 +62,7 @@ URLs absolutas, listas para usar:
 | Obra | `cover` | `medium`, `large` |
 | Obra | `banner` | URL única |
 | Personaje, persona, compañía | `image` | `medium` |
-| Usuario | `avatar` | `medium` |
+| Usuario | `avatar` | `medium`, y `large` en los subidos desde finales de 2026 |
 | Usuario | `banner` | URL única |
 
 Cualquiera puede ser `null` si no hay imagen.
